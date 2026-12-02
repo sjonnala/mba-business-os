@@ -4,6 +4,7 @@ import { conceptsForCourse } from '../data/graph';
 import { hookPreview, levelOf, masteryTally, type MasteryTally, type OverviewTarget } from '../lib/mapNavigation';
 import type { MasteryMap } from '../lib/storage';
 import type { ConceptNode } from '../schema/knowledgeGraph';
+import { Icon } from './Icon';
 
 interface OverviewProps {
   target: OverviewTarget;
@@ -88,7 +89,7 @@ export function OverviewPanel({ target, mastery, onOpenConcept, onOpenCourse, on
             )}
           </div>
           <button type="button" className="icon" onClick={onClose} aria-label="Close overview">
-            ×
+            <Icon name="close" size={18} />
           </button>
         </header>
         <TallyBar tally={masteryTally(concepts.map((c) => c.id), mastery)} />
@@ -119,7 +120,7 @@ export function OverviewPanel({ target, mastery, onOpenConcept, onOpenCourse, on
           </p>
         </div>
         <button type="button" className="icon" onClick={onClose} aria-label="Close overview">
-          ×
+          <Icon name="close" size={18} />
         </button>
       </header>
       <TallyBar tally={masteryTally(allIds, mastery)} />

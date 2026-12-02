@@ -9,6 +9,7 @@ import {
   type PipelinePreset,
   type Stage,
 } from '../lib/opsBottleneck';
+import { Icon, StatusMark } from './Icon';
 
 /** Formats a number with sensible precision for rates and times of very different sizes. */
 function fmt(v: number): string {
@@ -173,7 +174,8 @@ export function OpsBottleneckLab() {
           <em>zero</em> throughput. Presets are <em>illustrative</em>.
         </p>
         <div className={`badge ${analysis && !analysis.overloaded ? 'ok' : 'bad'}`} role="status">
-          {!analysis ? '✗ Check inputs' : analysis.overloaded ? `✗ Queue growing at ${bName}` : `✓ Stable, bottleneck: ${bName}`}
+          <StatusMark ok={!!analysis && !analysis.overloaded} />
+          {!analysis ? 'Check inputs' : analysis.overloaded ? `Queue growing at ${bName}` : `Stable, bottleneck: ${bName}`}
         </div>
       </div>
 
@@ -227,7 +229,7 @@ export function OpsBottleneckLab() {
                 {r && (
                   <div className="util" aria-label={`${s.name} utilization ${pct(r.utilization)}`}>
                     <div className="util-bar">
-                      <span style={{ width: `${Math.min(100, r.utilization * 100)}%` }} className={r.utilization >= 1 ? 'over' : r.utilization >= 0.85 ? 'hot' : ''} />
+                      <span style={{ transform: `scaleX(${Math.min(1, r.utilization)})` }} className={r.utilization >= 1 ? 'over' : r.utilization >= 0.85 ? 'hot' : ''} />
                     </div>
                     <small>
                       Capacity {fmt(r.capacity)}/{unit} · utilization {pct(r.utilization)} · wait {fmt(r.waitTime)} {unit}s
@@ -308,7 +310,7 @@ export function OpsBottleneckLab() {
                     }}
                     disabled={playing}
                   >
-                    {playing ? 'Playing…' : '▶ Play'}
+                    {playing ? 'Playing…' : <><Icon name="play" size={14} /> Play</>}
                   </button>
                   <input
                     type="range"

@@ -1,0 +1,130 @@
+/*
+ * MBA Business OS design tokens (M-501).
+ * The ONLY stylesheet in src/ allowed to hold hex colors, rgba values, font stacks, shadows, radii or motion curves.
+ * Restyle the whole product by editing this file; app.css and the components reference var(--*) only.
+ *
+ * Light (default): Archival Editorial. Dark: Obsidian Slate, matching the sister app Inflection.
+ */
+:root {
+  /* Surfaces */
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-2: #ECEAE3;
+  --surface-raised: #FFFFFF;
+
+  /* Ink */
+  --ink: #14161A;
+  --ink-2: #3A3F48;
+  --muted: #5A616E;
+  --on-strong: #FFFFFF;
+  --on-amber: #14161A;
+
+  /* Hairlines (no heavy dark borders) */
+  --rule: rgba(20, 22, 26, 0.08);
+  --rule-strong: rgba(20, 22, 26, 0.16);
+
+  /* Single accent: Executive Vermilion */
+  --accent: #B8432B;
+  --accent-ink: #FFFFFF;
+  --accent-text: #B8432B;
+  --accent-soft: rgba(184, 67, 43, 0.10);
+
+  /* Semantic status: financial deltas, retention states, lab alerts only */
+  --green: #2E7D5B;
+  --amber: #B07D22;
+  --red: #B83B2A;
+  --green-soft: rgba(46, 125, 91, 0.12);
+  --amber-soft: rgba(176, 125, 34, 0.14);
+  --red-soft: rgba(184, 59, 42, 0.10);
+
+  /* Pillar hues: muted, editorial, no purple */
+  --p1: #1F5F5B;
+  --p2: #3C5A99;
+  --p3: #8A5A2B;
+  --p4: #4F5D73;
+  --p5: #6B6E2F;
+
+  /* Elevation: ultra-soft tonal shadows */
+  --shadow-1: 0 1px 2px rgba(20, 22, 26, 0.04), 0 8px 24px rgba(20, 22, 26, 0.04);
+  --shadow-2: 0 1px 2px rgba(20, 22, 26, 0.05), 0 12px 32px rgba(20, 22, 26, 0.08);
+  --shadow-sheet: 0 -8px 32px rgba(20, 22, 26, 0.12);
+  --scrim: rgba(20, 22, 26, 0.32);
+
+  /* Type: Geist + Geist Mono. No Inter, no serif display. */
+  --sans: 'Geist Sans', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --heading-tracking: -0.025em;
+  --measure: 65ch;
+  --prose-leading: 1.6;
+
+  /* Shape */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  /* Motion (Emil Kowalski): transform + opacity only, never scale(0) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press-scale: 0.97;
+  --press-ms: 120ms;
+  --enter-scale: 0.96;
+  --enter-ms: 180ms;
+  --drawer-ms: 220ms;
+  --stagger-ms: 28ms;
+  --rise: 4px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0F1115;
+  --surface: #161920;
+  --surface-2: #1D212B;
+  --surface-raised: #1D212B;
+
+  --ink: #ECEAE4;
+  --ink-2: #C9C6BE;
+  --muted: #9AA0AB;
+  --on-strong: #0F1115;
+  --on-amber: #0F1115;
+
+  --rule: rgba(236, 234, 228, 0.08);
+  --rule-strong: rgba(236, 234, 228, 0.16);
+
+  --accent: #C84B31;
+  --accent-ink: #FFFFFF;
+  /* #C84B31 is a fill color on dark; text in the accent uses this lighter step to keep 4.5:1. */
+  --accent-text: #E0705A;
+  --accent-soft: rgba(200, 75, 49, 0.16);
+
+  --green: #4E9A76;
+  --amber: #C99A3E;
+  --red: #D15340;
+  --green-soft: rgba(78, 154, 118, 0.16);
+  --amber-soft: rgba(201, 154, 62, 0.16);
+  --red-soft: rgba(209, 83, 64, 0.16);
+
+  --p1: #5FA9A3;
+  --p2: #8BA4DB;
+  --p3: #D29A62;
+  --p4: #9AA8BF;
+  --p5: #B5B86A;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.20);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.40);
+  --scrim: rgba(15, 17, 21, 0.64);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-ms: 0ms;
+    --enter-ms: 0ms;
+    --drawer-ms: 0ms;
+    --stagger-ms: 0ms;
+    --press-scale: 1;
+    --enter-scale: 1;
+    --rise: 0px;
+  }
+}

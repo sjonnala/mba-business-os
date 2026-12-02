@@ -9,6 +9,7 @@ import {
   type RoundInput,
   type SafeInput,
 } from '../lib/capTable';
+import { StatusMark } from './Icon';
 
 const usd = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`;
 const usdM = (v: number) => `$${(v / 1_000_000).toFixed(2)}M`;
@@ -79,7 +80,8 @@ export function CapTableLab() {
           basis points so the column always totals exactly 100.00%. Defaults are <em>illustrative</em>.
         </p>
         <div className={`badge ${outcome.ok && totalBps === 10000 ? 'ok' : 'bad'}`} role="status">
-          {outcome.ok ? `✓ Ownership = ${formatBps(totalBps)}` : '✗ Check inputs'}
+          <StatusMark ok={outcome.ok} />
+          {outcome.ok ? `Ownership = ${formatBps(totalBps)}` : 'Check inputs'}
         </div>
       </div>
 

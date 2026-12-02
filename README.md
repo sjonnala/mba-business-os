@@ -45,7 +45,7 @@ All seven waves are merged into `main`, so cloning `main` gets everything: 99 co
 ```
 
 - **Content is data.** Every concept and drill lives in JSON and is validated at load time and in tests, so a bad edit fails the build instead of shipping.
-- **Engines are pure TypeScript** with no React, which keeps them unit-testable (204 Vitest tests).
+- **Engines are pure TypeScript** with no React, which keeps them unit-testable (228 Vitest tests after M-501).
 - **State stays in the browser.** Mastery, routine logs, Case Gym schedules and theme use `localStorage` through `lib/storage.ts`, which keeps working in memory when storage is blocked.
 - **Static build.** `vite build` with a relative base produces a `dist/` folder that runs from any static host, including GitHub Pages.
 
@@ -77,6 +77,14 @@ npm run verify     # all four, the same checks CI runs
 8. **Case Gym**: 59 three-minute drills, 10 to 15 per pillar: 50 from the M-402 drill bank plus 9 from the Wave M7 gap pack. Filter by pillar, course and difficulty, start the 3-minute countdown, answer out loud, then reveal the CFO or founder answer and the anti-pattern trap (the timer reveals both when it runs out). Grade yourself Again, Good or Easy: SM-2-style scheduling (intervals 1, 6, then interval × ease; Again resets and lowers ease, Easy adds a bonus) decides when each drill comes back, saved in this browser. An Up next list orders due drills first, and every drill links straight to its concept card on the mind map.
 9. **5-minute routine**: a timer and four prompts per concept, saved in this browser, with one-click Markdown export.
 
+## Design system (M-501)
+
+- **One token file.** `src/styles/tokens.css` holds every color, hairline, shadow, radius, font stack and motion curve. `src/styles/app.css` and the components use `var(--*)` only, and a test fails the build if a hex, rgba or easing curve appears anywhere else.
+- **Two themes.** Archival Editorial Light is the default (warm paper `#F6F5F1`, ink `#14161A`, vermilion `#B8432B`). The header toggle switches to Obsidian Dark, matching the sister app [Inflection](https://sjonnala.github.io/inflection/), and the choice is saved in `localStorage`.
+- **Type.** Geist and Geist Mono (self-hosted via `@fontsource/geist-sans` and `@fontsource/geist-mono`), tabular numbers throughout, 65ch prose measure. No emoji or dingbat glyphs in chrome; icons are 1.5px inline SVG.
+- **Motion.** Transform and opacity only: 0.97 press at 120 ms, drawers slide in from their edge, the Quick guide modal enters from scale 0.96, card lists rise in with a small stagger, and `prefers-reduced-motion` zeroes every duration.
+- **Inflection drills.** `src/data/inflection-drills.json` carries starter `gym-gs-` drills exported by Inflection, kept apart from the pinned 59-drill bank; the Case Gym filters by source (All, MBA Drill Bank, Inflection).
+
 ## Layout
 
 ```
@@ -91,6 +99,10 @@ src/
   data/pillar-5-mktg-leadership-governance.json  19 MKTG 501 / MKTG 600 / MGMT 500 / MGMT 510 / B CMU 501 / MGMT 504 / MGMT 550 nodes
   data/case-gym-drills.json  59 Case Gym drills with reconciled concept links
   data/caseGym.ts            validated drills
+  data/inflection-drills.json  starter gym-gs- drills exported by Inflection (Handoff Request 1)
+  data/inflectionDrills.ts   validated Inflection drills, parsed with the same parseDrills helper
+  styles/tokens.css          every design token: light and dark palettes, type, elevation, motion
+  styles/app.css             layout and component styles, var(--*) only
   data/graph.ts              validated concepts (parse fails loudly on bad data)
   lib/threeStatement.ts      linker engine, slider specs, seeded RNG
   lib/valuation.ts           CAPM, beta relevering, WACC, FCFF, DCF, WACC > g guard, 5 × 5 grid, DuPont ROIC

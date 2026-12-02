@@ -8,8 +8,11 @@ import { DcfStudio } from './components/DcfStudio';
 import { LinkerSandbox } from './components/LinkerSandbox';
 import { MindMap } from './components/MindMap';
 import { OverviewDrawer } from './components/OverviewDrawer';
+import { Icon } from './components/Icon';
+import { QuickGuide } from './components/QuickGuide';
 import { RoutineScratchpad } from './components/RoutineScratchpad';
 import { DRILLS } from './data/caseGym';
+import { INFLECTION_DRILLS } from './data/inflectionDrills';
 import { COURSES, PILLARS } from './data/catalog';
 import { conceptById } from './data/graph';
 import { MAP_LAYOUT } from './data/mapLayout';
@@ -44,17 +47,16 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'routine', label: '5-min routine' },
 ];
 
-function systemTheme(): Theme {
-  try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-}
+/** M-501: Archival Editorial Light is the default; a saved toggle choice always wins. */
+export const DEFAULT_THEME: Theme = 'light';
+
+export const INFLECTION_URL = 'https://sjonnala.github.io/inflection/';
 
 export function App() {
   const [tab, setTab] = useState<Tab>('map');
-  const [theme, setTheme] = useState<Theme>(() => loadTheme() ?? systemTheme());
+  const [theme, setTheme] = useState<Theme>(() => loadTheme() ?? DEFAULT_THEME);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const closeGuide = useCallback(() => setGuideOpen(false), []);
   const [mastery, setMastery] = useState<MasteryMap>(() => loadMastery());
   const [routine, setRoutine] = useState<RoutineEntry[]>(() => loadRoutine());
   const [gym, setGym] = useState<GymProgress>(() => loadGymProgress());
@@ -125,9 +127,22 @@ export function App() {
   return (
     <div className="app">
       <header className="masthead">
-        <div>
-          <p className="eyebrow">Wave M6 · Pillars 1-5 · 22 courses · Accounting, Finance & VC, Strategy & Operations, Entrepreneurship & Product, Marketing, Leadership & Governance</p>
+        <div className="brand">
           <h1>MBA Business OS</h1>
+          <p className="eyebrow">99 concepts · 5 pillars · 22 courses · 5 labs</p>
+        </div>
+        <div className="masthead-actions">
+          <button type="button" className="ghost chrome-btn" onClick={() => setGuideOpen(true)}>
+            <Icon name="guide" />
+            <span>Quick guide</span>
+          </button>
+          <a className="chrome-link" href={INFLECTION_URL} target="_blank" rel="noopener noreferrer">
+            <span>Inflection simulator</span>
+            <Icon name="external" size={14} />
+          </a>
+          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'dark'}>
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
+          </button>
         </div>
         <nav className="tabs" aria-label="Views">
           {TABS.map((t) => (
@@ -136,14 +151,11 @@ export function App() {
             </button>
           ))}
         </nav>
-        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
-          {theme === 'dark' ? '☀' : '☾'}
-        </button>
       </header>
 
-      <main className={drawerOpen ? 'with-drawer' : undefined}>
+      <main className={drawerOpen ? 'with-drawer' : undefined} key={tab}>
         {tab === 'map' && <MindMap mastery={mastery} selection={selection} onSelectNode={selectMapNode} />}
-        {tab === 'gym' && <CaseGym drills={DRILLS} progress={gym} onGrade={gradeDrill} onOpenConcept={openConcept} />}
+        {tab === 'gym' && <CaseGym drills={DRILLS} inflectionDrills={INFLECTION_DRILLS} progress={gym} onGrade={gradeDrill} onOpenConcept={openConcept} />}
         {tab === 'linker' && <LinkerSandbox />}
         {tab === 'dcf' && <DcfStudio />}
         {tab === 'captable' && <CapTableLab />}
@@ -179,6 +191,9 @@ export function App() {
           />
         )}
       </main>
+
+      {drawerOpen && <div className="drawer-scrim" onClick={selected ? closeConcept : closeOverview} aria-hidden="true" />}
+      {guideOpen && <QuickGuide onClose={closeGuide} />}
 
       <footer className="colophon">
         Figures marked illustrative are teaching numbers. Case figures come from UW Foster ACCTG 500/501, FIN 502, ENTRE 557/542, B ECON 500/501, MGMT 502, OPMGT 502, QMETH 500/501, I S 500, ENTRE 510/532/579, MKTG 554, MKTG 501, MGMT 500/504/550 materials, plus public records for MKTG 600 and MGMT 510 / B CMU 501 themes; verify current filings before relying on

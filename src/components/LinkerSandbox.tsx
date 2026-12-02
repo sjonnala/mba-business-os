@@ -8,6 +8,7 @@ import {
   type LinkerInputs,
   type YearResult,
 } from '../lib/threeStatement';
+import { StatusMark } from './Icon';
 
 type RowKey = keyof Omit<YearResult, 'year'>;
 
@@ -164,17 +165,19 @@ export function LinkerSandbox() {
   const selected = result.years[bridgeYear] ?? result.years[result.years.length - 1];
 
   return (
-    <section className="linker" aria-label="Three-statement linker sandbox">
+    <section className="linker lab" aria-label="Three-statement linker sandbox">
       <div className="linker-intro">
         <p>
           Move a slider and watch all three statements re-link. Cash is never typed in: it comes out of the cash flow statement, and a revolver
           borrows to keep at least ${ASSUMPTIONS.minimumCash}M on hand. Year 0 is an <em>illustrative</em> company, not a real filing.
         </p>
         <div className={`badge ${result.balanced ? 'ok' : 'bad'}`} role="status">
-          {result.balanced ? '✓ Assets === Liabilities + Equity' : `✗ Out of balance by ${result.maxBalanceGap.toExponential(2)}`}
+          <StatusMark ok={result.balanced} />
+          {result.balanced ? 'Assets === Liabilities + Equity' : `Out of balance by ${result.maxBalanceGap.toExponential(2)}`}
         </div>
       </div>
 
+      <div className="lab-columns">
       <div className="sliders">
         {INPUT_SPECS.map((s) => (
           <label key={s.key} className="slider" title={s.help}>
@@ -206,6 +209,7 @@ export function LinkerSandbox() {
         </div>
       </div>
 
+      <div className="lab-results">
       <div className="statements">
         <StatementTable title="Income statement" rows={INCOME_ROWS} years={result.years} />
         <StatementTable title="Balance sheet" rows={BALANCE_ROWS} years={result.years} />
@@ -227,6 +231,8 @@ export function LinkerSandbox() {
           <Waterfall year={selected} />
         </div>
       )}
+      </div>
+      </div>
     </section>
   );
 }

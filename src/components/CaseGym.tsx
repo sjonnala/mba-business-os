@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { COURSES, PILLARS } from '../data/catalog';
 import { conceptById } from '../data/graph';
 import {
   ALL_FILTER,
   DRILL_SECONDS,
+  DRILL_SOURCE_LABEL,
+  DRILL_SOURCES,
+  drillsForSource,
   dueLabel,
   filterDrills,
   gymStats,
+  intervalLabel,
+  isInflectionDrill,
   orderQueue,
+  previewIntervals,
   type Drill,
+  type DrillSource,
   type Grade,
   type GymFilter,
   type GymProgress,
@@ -16,7 +23,10 @@ import {
 import { DIFFICULTIES, type Difficulty, type PillarId } from '../schema/knowledgeGraph';
 
 interface CaseGymProps {
+  /** The 59-drill MBA bank. */
   drills: readonly Drill[];
+  /** Starter drills exported by Inflection (gym-gs- ids); optional so older callers keep working. */
+  inflectionDrills?: readonly Drill[];
   progress: GymProgress;
   onGrade: (drillId: string, grade: Grade) => void;
   onOpenConcept: (conceptId: string) => void;
@@ -36,7 +46,9 @@ function mmss(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-export function CaseGym({ drills, progress, onGrade, onOpenConcept, now }: CaseGymProps) {
+export function CaseGym({ drills: bank, inflectionDrills = [], progress, onGrade, onOpenConcept, now }: CaseGymProps) {
+  const [source, setSource] = useState<DrillSource>('all');
+  const drills = useMemo(() => drillsForSource(bank, inflectionDrills, source), [bank, inflectionDrills, source]);
   const [filter, setFilter] = useState<GymFilter>(ALL_FILTER);
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [remaining, setRemaining] = useState(DRILL_SECONDS);
@@ -98,6 +110,14 @@ export function CaseGym({ drills, progress, onGrade, onOpenConcept, now }: CaseG
   };
 
   const concept = current ? conceptById(current.relatedConceptId) : undefined;
+  const intervals = current ? previewIntervals(progress[current.id], at) : null;
+  const reviewedShare = stats.total === 0 ? 0 : stats.reviewed / stats.total;
+
+  const chooseSource = (next: DrillSource) => {
+    setSource(next);
+    setFilter(ALL_FILTER);
+    startDrill(null);
+  };
 
   return (
     <section className="gym" aria-label="Spaced-repetition Case Gym">
@@ -121,6 +141,15 @@ export function CaseGym({ drills, progress, onGrade, onOpenConcept, now }: CaseG
               </button>
             </div>
           </div>
+        </div>
+
+        <div className="seg gym-source" role="group" aria-label="Drill source">
+          {DRILL_SOURCES.map((src) => (
+            <button key={src} type="button" className={source === src ? 'on' : ''} aria-pressed={source === src} data-source={src} onClick={() => chooseSource(src)}>
+              {DRILL_SOURCE_LABEL[src]}
+              <span className="seg-count">{drillsForSource(bank, inflectionDrills, src).length}</span>
+            </button>
+          ))}
         </div>
 
         <div className="gym-filters">
@@ -159,16 +188,22 @@ export function CaseGym({ drills, progress, onGrade, onOpenConcept, now }: CaseG
           </label>
         </div>
 
-        <p className="gym-stats" aria-live="polite">
-          {stats.total} drills · {stats.due} due now · {stats.reviewed} reviewed · {stats.mature} mature
-        </p>
+        <div className="gym-progress">
+          <div className="gym-progress-track" role="progressbar" aria-label="Drills reviewed in this filter" aria-valuemin={0} aria-valuemax={stats.total} aria-valuenow={stats.reviewed}>
+            <span style={{ transform: `scaleX(${reviewedShare})` }} />
+          </div>
+          <p className="gym-stats" aria-live="polite">
+            {stats.total} drills · {stats.due} due now · {stats.reviewed} reviewed · {stats.mature} mature
+          </p>
+        </div>
 
         {!current && <p className="muted">No drills match these filters.</p>}
 
         {current && (
-          <article className="drill" aria-labelledby="drill-title">
+          <article className="drill" aria-labelledby="drill-title" key={current.id}>
             <p className="eyebrow">
               {current.pillarId} · {current.courseCode} · {current.difficulty} · {dueLabel(progress[current.id], at)}
+              {isInflectionDrill(current) && <span className="source-pill">Inflection</span>}
             </p>
             <h3 id="drill-title">{current.title}</h3>
             <p className="drill-scenario">{current.scenario}</p>
@@ -196,6 +231,7 @@ export function CaseGym({ drills, progress, onGrade, onOpenConcept, now }: CaseG
                   {GRADE_BUTTONS.map((b) => (
                     <button key={b.grade} type="button" className={`grade-${b.grade}`} onClick={() => grade(b.grade)} title={b.hint}>
                       {b.label}
+                      {intervals && <span className="interval-pill">{intervalLabel(intervals[b.grade])}</span>}
                     </button>
                   ))}
                 </div>
@@ -215,8 +251,8 @@ export function CaseGym({ drills, progress, onGrade, onOpenConcept, now }: CaseG
       <aside className="gym-queue" aria-label="Up next">
         <h3>Up next</h3>
         <ol>
-          {queue.slice(0, 12).map((d) => (
-            <li key={d.id} className={current && d.id === current.id ? 'on' : undefined}>
+          {queue.slice(0, 12).map((d, i) => (
+            <li key={d.id} className={current && d.id === current.id ? 'on' : undefined} style={{ '--i': Math.min(i, 12) } as CSSProperties}>
               <button type="button" className="link" onClick={() => startDrill(d.id)}>
                 {d.title}
               </button>

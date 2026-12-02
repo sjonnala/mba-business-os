@@ -3,6 +3,7 @@ import { COURSES, comingLabel } from '../data/catalog';
 import { conceptById } from '../data/graph';
 import type { MasteryLevel } from '../lib/storage';
 import { LENS_KEYS, LENS_LABELS, LOW_SIGNAL_LABEL, type ConceptNode, type LensKey } from '../schema/knowledgeGraph';
+import { Icon } from './Icon';
 
 interface ConceptDrawerProps {
   concept: ConceptNode;
@@ -50,7 +51,7 @@ export function ConceptDrawer({ concept, level, onToggleMastery, onNavigate, onL
           </ul>
         </div>
         <button type="button" className="icon" onClick={onClose} aria-label="Close concept">
-          ×
+          <Icon name="close" size={18} />
         </button>
       </header>
 
