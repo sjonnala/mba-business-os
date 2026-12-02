@@ -1,0 +1,464 @@
+[
+  {
+    "id": "m502-08-corporate-venturing-resource-allocation",
+    "pillarId": "P3",
+    "courseCode": "MGMT 502",
+    "title": "Corporate Venturing and the Resource Allocation Process: How Big Companies Fund, Starve and Kill Internal Bets",
+    "difficulty": "advanced",
+    "tags": [
+      "corporate-venturing",
+      "resource-allocation",
+      "innovation",
+      "internal-bets",
+      "strategy-process"
+    ],
+    "hook10k": "A large company's real strategy is whatever its budget, headcount and promotion rules fund, not what the strategy deck says. Internal bets live or die in that resource allocation process, so a GM inside a big company has to win the allocation game before the market ever sees the product.",
+    "pareto20_80": {
+      "summary": "Bower and Burgelman showed that strategy is made bottom-up as much as top-down: middle managers decide which proposals reach the top, and standing allocation rules such as margin per unit of capacity quietly move money toward the core business. Corporate venturing units, incubators and 20% time exist to protect new bets from that pull, but they work only when bets are staged, funded against explicit milestones and given a clear end state of scale, spin out, sell or stop.",
+      "keyPoints": [
+        "Induced strategy follows the existing allocation rules; autonomous strategy comes from middle managers who bend those rules for a new opportunity.",
+        "The allocation rule is the strategy in practice: Intel's rule of margin per wafer start moved capacity from memory to microprocessors before top management declared the exit (public record, verify before reuse).",
+        "New bets lose head-to-head budget fights with the core because their numbers are small, uncertain and far away, so they need a separate pool with its own hurdle.",
+        "Stage funding to milestones, and give every internal venture an end state agreed up front: scale inside, spin out, sell, open up or stop.",
+        "The capital charge on a team is its fully loaded cost times the company's hurdle rate, which is the bar a corporate GM is quietly measured against."
+      ],
+      "formulas": [
+        {
+          "name": "Strategy as realized",
+          "expression": "Realized strategy = induced (allocation rules) + autonomous (middle-manager bets that bend the rules)"
+        },
+        {
+          "name": "Capital charge on an internal team",
+          "expression": "Capital charge = headcount × fully loaded cost per head × hurdle rate; Residual value = strategic value − capital charge"
+        },
+        {
+          "name": "Staged bet value",
+          "expression": "Value of bet = Σ over gates [P(reach gate) × value if passed] − funding to next gate"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Most internal ventures are not killed by a decision; they are starved by a slow drip of hiring freezes, shared-service queues and reorgs until the team leaves.",
+      "Incubator programs get cut first in a cost review because they have the least revenue to defend, so the bets inside need a sponsor and a milestone story before the review, not during it."
+    ],
+    "lenses": {
+      "history": "Joseph Bower's 1970 study of how capital really gets allocated, and Robert Burgelman's later work on Intel, moved strategy research from the boardroom to the middle of the company. Google's Area 120 incubator, launched in 2016 and sharply cut back in 2022, is a recent example of how fragile protected venture pools are (public record, verify before reuse).",
+      "economics": "Every engineer on an internal bet carries an opportunity cost equal to what they would earn for the core business. A bet survives when its staged option value exceeds that charge, which is why small, cheap, milestone-gated bets outlive big ambitious ones.",
+      "behavioralScience": "Executives overweight near, certain returns from the core and underweight distant, uncertain ones, which is present bias at the portfolio level. Sunk-cost escalation then keeps a few weak bets alive long after the evidence turned.",
+      "marketingNarrative": "A corporate GM sells an internal bet twice: once as a story that fits the company's stated strategy, and again as numbers that clear the allocation rule. Framing the bet as a cheap option with a clear stop point wins more support than framing it as the company's next big thing.",
+      "sociology": "Allocation is a social process: proposals rise when trusted middle managers champion them and stall when they cross organizational boundaries. Teams in an incubator are often seen as outsiders by the core, which makes integration or handoff harder when the bet works.",
+      "firstPrinciplesContrarian": "The contrarian view is that the best corporate venture unit is often a fast way to kill bets early, not a protected garden. Burgelman's Intel story suggests the system can be smarter than the strategy statement when its allocation rules track real economics.",
+      "personalConnection": "Engineers in enterprise and hyperscaler organizations see this when a promising internal tool loses headcount to the main product line in every planning cycle. A Cisco or NVIDIA platform team pitching a new service gets further by showing a staged plan and a capital charge than by showing a market size slide.",
+      "antiPattern": "Funding an internal bet with a big one-time budget and no milestones, then cutting it in the first cost review. Stage the money, agree the end state up front and report against a capital charge."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "f502-08-real-options-stage-gate",
+        "relationship": "builds-on",
+        "question": "How does staging an internal bet turn its downside into an option the company can stop cheaply?"
+      },
+      {
+        "targetId": "a501-08-eva-residual-income",
+        "relationship": "measured-by",
+        "question": "What capital charge on a team's headcount decides whether an internal bet is creating value?"
+      },
+      {
+        "targetId": "a501-05-relevant-costs-make-vs-buy",
+        "relationship": "builds-on",
+        "question": "Which costs of an internal venture are relevant to the continue-or-stop decision, and which are sunk?"
+      },
+      {
+        "targetId": "m502-07-disruption-platforms-network-effects",
+        "relationship": "applied-in",
+        "question": "Why does the resource allocation process starve exactly the disruptive bets an incumbent most needs?"
+      },
+      {
+        "targetId": "m510-03-managing-up-executive-sponsorship",
+        "relationship": "foundation-for",
+        "question": "How does an executive sponsor protect an internal bet through the allocation cycle?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative incubator project inside a large software company",
+      "prompt": "You run an 8-person internal venture with 40,000 weekly users and no revenue. Annual planning asks every team to justify headcount, and the core product needs engineers. Fully loaded cost is $250,000 per head and the hurdle rate is 10%. How do you keep the bet alive?",
+      "cfoAnswer": "Name the charge yourself: 8 × $250,000 is $2.0 million a year, and the capital charge alone is $200,000 (illustrative). Then propose a staged plan: keep 5 heads for two quarters, with one gate metric such as 15% of users on a paid pilot or one internal team adopting the service, and an agreed end state if the gate is missed, such as open-sourcing it or handing it to a partner team. Offer three heads back to the core now, which buys credibility and makes the allocation committee your ally rather than your judge.",
+      "keyTakeaway": "Win the allocation game with a staged plan, an explicit capital charge and an agreed end state, not with a bigger vision."
+    },
+    "sources": [
+      "[Foster: MGMT 502] Note on Corporate Strategy (Harvard Business School note, course reading; cited by title only)",
+      "[Foster: MGMT 502] O'Reilly and Tushman, The Ambidextrous Organization, Harvard Business Review 2004 (course reading)",
+      "[Elite MBA: Harvard Business School] Bower, Managing the Resource Allocation Process, 1970, and Christensen and Bower, Customer Power, Strategic Investment, and the Failure of Leading Firms, 1996",
+      "[Elite MBA: Stanford] Burgelman, Strategy Is Destiny: How Strategy-Making Shapes a Company's Future, 2002 (Intel's exit from memory)",
+      "[Real 10-K / Case] Google Area 120, launched 2016 and cut back in 2022, from public reporting; verify before reuse"
+    ]
+  },
+  {
+    "id": "m510-03-managing-up-executive-sponsorship",
+    "pillarId": "P5",
+    "courseCode": "MGMT 510 / B CMU 501",
+    "title": "Managing Up and Executive Sponsorship: Earning and Spending Political Capital Through Reorgs",
+    "difficulty": "intermediate",
+    "tags": [
+      "managing-up",
+      "executive-sponsor",
+      "political-capital",
+      "stakeholders",
+      "reorgs"
+    ],
+    "hook10k": "Inside a large company, good work that no senior leader is willing to defend is easy to cut. Managing up means earning a sponsor's trust, spending that political capital on the few asks that matter and rebuilding it fast when a reorg takes your sponsor away.",
+    "pareto20_80": {
+      "summary": "A sponsor lends you their credibility, so they need three things from you: no surprises, results they can repeat in their own reviews and asks that are small, specific and tied to their goals. Political capital works like a bank account, filled by delivered commitments and early warnings and drained by surprises and large asks, and a reorg can close the account overnight, so map more than one supporter before you need them.",
+      "keyPoints": [
+        "Know your boss's goals, pressures and preferred style, as Gabarro and Kotter argued, and adapt your updates to them rather than expecting the reverse.",
+        "Make your sponsor look good in their own meetings: give them a one-line result and a number they can repeat upward.",
+        "Spend political capital on one or two asks a quarter, each framed as a decision with options, a recommendation and the cost of waiting.",
+        "Build a stakeholder map with supporters, neutrals and blockers, and keep at least two senior supporters so one reorg does not orphan the work.",
+        "After a reorg, the new leader's first question is what your work does for their goals, so arrive with that answer in the first week."
+      ],
+      "formulas": [
+        {
+          "name": "Political capital account",
+          "expression": "Capital(next quarter) = Capital(now) + commitments delivered + early warnings − surprises × 3 − size of asks spent"
+        },
+        {
+          "name": "Sponsor-ready ask",
+          "expression": "Ask = decision needed + 2 to 3 options + recommendation + cost of delay + what the sponsor gets"
+        },
+        {
+          "name": "Sponsor coverage",
+          "expression": "Reorg risk ≈ P(sponsor moves) × (1 − share of support held by other senior supporters)"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Strong individual contributors often treat visibility as politics and avoid it, then discover in a planning cycle that nobody in the room could explain why their project mattered.",
+      "Teams that rely on a single executive sponsor are frequently cut within a quarter or two of that sponsor leaving, regardless of how well the product is doing."
+    ],
+    "lenses": {
+      "history": "Gabarro and Kotter's 1980 Harvard Business Review article Managing Your Boss reframed the manager relationship as one both sides must manage. Kotter's later work on leading change made the guiding coalition, a group of senior supporters, the first condition for any change to stick.",
+      "economics": "A sponsor's attention and reputation are scarce assets, and lending them to your project has an opportunity cost for them. You keep that support when the expected return to the sponsor, in results they can show, beats their alternative uses of the same capital.",
+      "behavioralScience": "Leaders remember surprises far more than steady progress, which is negativity bias at work in every review. Reciprocity also matters: a manager who helps the sponsor with their own problem earns a favor that is easier to call in later.",
+      "marketingNarrative": "Every update to a sponsor is a story they will retell upward, so give them the short version first. Tying the project to the sponsor's stated priorities turns it from your initiative into their proof point.",
+      "sociology": "Influence in large organizations runs through networks and coalitions, not only the reporting line. Reorgs reshuffle those networks, so the people who survive them are usually the ones with ties across several groups.",
+      "firstPrinciplesContrarian": "The contrarian point is that managing up is not flattery; the most valued reports bring bad news early and push back with evidence. A sponsor who only hears good news cannot defend you when the numbers turn.",
+      "personalConnection": "Engineers in enterprise and hyperscaler organizations often see a project lose its funding after a leadership change, even with happy customers. A Cisco or NVIDIA platform lead who keeps two senior supporters informed, and briefs a new VP in the first week, is far more likely to keep the team intact.",
+      "antiPattern": "Relying on one sponsor and sending them only good news until a surprise or a reorg ends the support. Keep several supporters, warn early and make every ask small and tied to their goals."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "m510-01-executive-communication-bottom-line-up-front",
+        "relationship": "builds-on",
+        "question": "How does bottom line up front make it easy for a sponsor to repeat your result upward?"
+      },
+      {
+        "targetId": "m500-03-culture-schein-leading-change",
+        "relationship": "applied-in",
+        "question": "Why does leading change in a large company start with a guiding coalition of senior supporters?"
+      },
+      {
+        "targetId": "e532-01-pitch-narrative-four-beliefs",
+        "relationship": "contrasts-with",
+        "question": "How is pitching an internal sponsor different from pitching an outside investor?"
+      },
+      {
+        "targetId": "m510-02-feedback-difficult-conversations",
+        "relationship": "builds-on",
+        "question": "How do you push back on a sponsor's plan without spending all your political capital?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative product team inside a large enterprise software company",
+      "prompt": "Your VP sponsor, who funded your 12-person team, has just moved to another division in a reorg. The new VP has never heard of your product and is reviewing every team's headcount in three weeks. What do you do in the first ten days?",
+      "cfoAnswer": "Ask for 20 minutes in week one and open with one sentence on what the product does for the new VP's stated goals, backed by one number such as the internal teams or customers that depend on it. Bring a short decision-ready plan: what you will deliver next quarter, the one resource ask and what happens if the team is cut. In parallel, brief your other senior supporters, such as a customer-facing leader who relies on the product, so the new VP hears the value from someone other than you. Ask the former sponsor for a warm introduction rather than expecting them to keep defending the team.",
+      "keyTakeaway": "When a sponsor leaves, tie the work to the new leader's goals in week one and widen your supporters before the review."
+    },
+    "sources": [
+      "[Foster: MGMT 510] Developing Leader Skills (course title only; no course folder was found in the allowed Drive locations)",
+      "[Foster: MKTG 554] Cagan, Inspired: How to Create Tech Products Customers Love, 2nd edition (course text), on stakeholder management",
+      "[Elite MBA: Harvard Business School] Gabarro and Kotter, Managing Your Boss, Harvard Business Review 1980, and Kotter, Leading Change, 1995",
+      "[Elite MBA: Stanford] Pfeffer, Power: Why Some People Have It and Others Don't, 2010"
+    ]
+  },
+  {
+    "id": "mk554-06-product-portfolio-kill-criteria",
+    "pillarId": "P4",
+    "courseCode": "MKTG 554",
+    "title": "Product Portfolio Management and Kill Criteria: Stage-Gates Across Many Products and When to Sunset",
+    "difficulty": "intermediate",
+    "tags": [
+      "portfolio",
+      "kill-criteria",
+      "stage-gate",
+      "sunset",
+      "prioritization"
+    ],
+    "hook10k": "A company with many products has to decide every year which ones to grow, which to hold and which to stop, and most portfolios stop far too late. Kill criteria written before launch turn that painful call into a check against a threshold everyone agreed to in advance.",
+    "pareto20_80": {
+      "summary": "Portfolio management ranks products by expected value per unit of the scarce resource, usually engineers, and balances core, adjacent and transformational bets so the company is not all-in on one horizon. Each product carries kill criteria set at launch as a metric, a threshold and a date, so a review asks whether the product cleared its own bar, not whether its team still believes in it.",
+      "keyPoints": [
+        "Rank by expected value per engineer, not by revenue or by how loud the team is, because headcount is the binding constraint in most software portfolios.",
+        "Balance horizons: protect the core, fund adjacent bets and keep a small transformational pool, as the three horizons and 70-20-10 frameworks suggest.",
+        "Write kill criteria at launch as state plus date, for example under 20% week-4 retention by the end of Q3, and name who makes the call.",
+        "Sunset with care: give users notice, export paths and a migration offer, because how you stop a product shapes trust in the next one.",
+        "Count the opportunity cost of keeping a product alive, which is the best use of the same team elsewhere, not just its own profit and loss."
+      ],
+      "formulas": [
+        {
+          "name": "Portfolio choice",
+          "expression": "Maximize Σ P(success_i) × NPV_i subject to Σ engineers_i ≤ engineers available"
+        },
+        {
+          "name": "Kill criterion",
+          "expression": "Kill if metric < threshold by date (state + date, set before launch, owner named)"
+        },
+        {
+          "name": "Keep-or-kill test",
+          "expression": "Keep if expected value of continuing per engineer > expected value of the best alternative use per engineer"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Products are rarely killed on their own numbers; they linger because no one wants to tell the team or the users, and the drain shows up later as slow progress everywhere else.",
+      "A shutdown handled badly can cost more trust than the product ever earned, as Google learned when users came to doubt new launches after a long list of closed products (public record, verify before reuse)."
+    ],
+    "lenses": {
+      "history": "The BCG growth-share matrix of the 1970s gave conglomerates a common language for stars, cash cows and dogs, and Robert Cooper's Stage-Gate process brought gates and kill decisions into product development. Apple's late-1990s cut of its product line to a simple grid of four segments is a widely told example of portfolio focus (public record, verify before reuse).",
+      "economics": "Every product competes for the same scarce engineers, so the real cost of a weak product is the stronger one it crowds out. Ranking by expected value per unit of the binding constraint is the same logic as throughput per bottleneck minute.",
+      "behavioralScience": "Sunk-cost escalation, loss aversion and the endowment effect make teams overvalue products they built. Annie Duke's work on quitting argues that kill criteria set in advance protect teams from these biases when the moment comes.",
+      "marketingNarrative": "How a company explains a shutdown becomes part of its brand: a clear reason, generous notice and a migration path can preserve goodwill. Leaders who frame cuts as focus on what customers value most are more credible than those who announce cuts with no story.",
+      "sociology": "Products have constituencies: the team, internal users and a loyal external community, each of which resists a cut. Portfolio reviews that are routine and rule-based reduce the sense that a cut is personal or political.",
+      "firstPrinciplesContrarian": "The contrarian stance is that a healthy portfolio kills more products than it launches in some years, and that is a sign of discipline. Keeping everything alive is a decision too, usually the most expensive one.",
+      "personalConnection": "Engineering leaders in enterprise and hyperscaler organizations see many small products held alive by one or two engineers each, which slows the core roadmap. A PranaScan founder choosing between consumer and clinical versions would use the same expected value per engineer test and a dated kill line.",
+      "antiPattern": "Reviewing products by asking the team whether they still believe, with no threshold set in advance. Write the metric, threshold and date at launch and hold the review against them."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "mk554-03-experiment-design-evidence-ladder",
+        "relationship": "builds-on",
+        "question": "How do success lines and kill switches from experiment design scale up to a whole portfolio?"
+      },
+      {
+        "targetId": "f502-08-real-options-stage-gate",
+        "relationship": "builds-on",
+        "question": "How does stage-gate funding make each product in the portfolio cheap to stop?"
+      },
+      {
+        "targetId": "a501-05-relevant-costs-make-vs-buy",
+        "relationship": "applied-in",
+        "question": "Which past investments in a product are sunk and irrelevant to the keep-or-kill call?"
+      },
+      {
+        "targetId": "op502-04-theory-of-constraints-the-goal",
+        "relationship": "contrasts-with",
+        "question": "How is ranking products by value per engineer like ranking by throughput per constraint minute?"
+      },
+      {
+        "targetId": "qm501-02-decision-quality-vs-outcome",
+        "relationship": "measured-by",
+        "question": "How do you judge a kill decision by what was knowable rather than by what happened next?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative portfolio review at a consumer software company",
+      "prompt": "You manage four products with 60 engineers. Product D has 9 engineers, flat usage for a year and a vocal community of power users. It was launched with a kill line of 1 million weekly users by month 18, and it is at 400,000 in month 20. What do you recommend?",
+      "cfoAnswer": "Product D missed its own pre-agreed bar by a wide margin, so the default is to stop it, and the review should say so plainly. Show the opportunity cost: 9 engineers moved to the product with the highest value per engineer, with the expected gain in numbers. Plan the sunset as a product launch in reverse, with six months' notice, data export, an offer to move users to a related product and a clear note to the community. If anyone argues to keep it, ask for a new dated threshold and a smaller team, not an open-ended reprieve.",
+      "keyTakeaway": "Hold products to kill criteria set before launch, and price the decision in engineers moved, not in feelings."
+    },
+    "sources": [
+      "[Foster: MKTG 554] Strategic Product Management class 4 deck, Product Vision and Roadmaps",
+      "[Foster: MKTG 554] Cagan, Inspired: How to Create Tech Products Customers Love, 2nd edition (course text)",
+      "[Foster: MGMT 502] Vertex Pharmaceuticals: R&D Portfolio Management (A) (Harvard Business School case, course reading; cited by title only)",
+      "[Elite MBA: Product development canon] Cooper, Edgett and Kleinschmidt, Portfolio Management for New Products, and Cooper's Stage-Gate process",
+      "[Elite MBA: Decision science] Duke, Quit: The Power of Knowing When to Walk Away, 2022, on state and date kill criteria",
+      "[Real 10-K / Case] Google Reader (closed 2013) and Google Stadia (closed 2023) shutdowns, from public reporting; verify before reuse"
+    ]
+  },
+  {
+    "id": "e510-05-platform-cold-start-developer-ecosystems",
+    "pillarId": "P4",
+    "courseCode": "ENTRE 510",
+    "title": "Platform Cold Start and Developer Ecosystems: Solving Chicken-and-Egg with Atomic Networks, Subsidies and Official APIs",
+    "difficulty": "advanced",
+    "tags": [
+      "platforms",
+      "cold-start",
+      "network-effects",
+      "developer-ecosystem",
+      "apis"
+    ],
+    "hook10k": "A platform is worth nothing to the first user and the first developer, so every platform starts by solving a chicken-and-egg problem. The winners pick one side to subsidize, build a small network that works on its own and then open official APIs and partner programs that make third parties grow the platform for them.",
+    "pareto20_80": {
+      "summary": "Start with an atomic network, the smallest group of users and suppliers where the product already works, then subsidize the side that is more price sensitive and creates more value for the other side. Seed supply yourself, offer a single-player tool that is useful before the network exists, and then turn third-party developers into partners with stable APIs, revenue share and clear rules, because an ecosystem grows only as fast as developers trust the platform not to change the deal.",
+      "keyPoints": [
+        "Find the atomic network: the smallest set of users where the product works, such as one campus, one city or one team, before trying to scale.",
+        "Subsidize the side that is more price sensitive and whose presence the other side values most, and charge the side that values access more.",
+        "Come for the tool, stay for the network: a single-player use case brings in the first users before the network effect exists.",
+        "Official APIs, SDKs and partner programs turn developers into a growth engine, but only if the terms are stable and the platform does not compete with its best partners without warning.",
+        "Platform risk cuts both ways: restricting APIs to capture value can kill the ecosystem that made the platform valuable (public record cases, verify before reuse)."
+      ],
+      "formulas": [
+        {
+          "name": "Two-sided value",
+          "expression": "Value to a user on side A = standalone value + cross-side value × f(number of participants on side B)"
+        },
+        {
+          "name": "Atomic network threshold",
+          "expression": "Smallest N where retention(N) ≥ target and value per user exceeds acquisition cost"
+        },
+        {
+          "name": "Which side to subsidize",
+          "expression": "Subsidize side S when (price elasticity of S) × (value S creates for the other side) is the larger of the two"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Most platform launches fail not because the idea is wrong but because they try to launch everywhere at once and never reach density in any one place.",
+      "Developer ecosystems are fragile: once a platform changes API terms abruptly, developers remember and hedge onto rival platforms for years."
+    ],
+    "lenses": {
+      "history": "Apple opened the App Store in July 2008 with a few hundred apps and a 70-30 revenue split, turning outside developers into the iPhone's growth engine (public record, verify before reuse). Twitter's 2012 limits on third-party clients show the opposite path, when a platform narrowed its API to capture more value (public record, verify before reuse).",
+      "economics": "Cross-side network effects mean the price on one side can be below cost if it raises willingness to pay on the other side by more. Eisenmann, Parker and Van Alstyne showed that the subsidy side is the one whose participation the other side values most and who is most price sensitive.",
+      "behavioralScience": "Early users judge a platform by whether it looks alive, so empty marketplaces repel people even when the product is good. Developers also weigh how the platform treated past partners, which is a trust judgment as much as an economic one.",
+      "marketingNarrative": "The cold start story is about a place, not a feature: one campus, one city or one profession where the platform already works. Developer marketing sells a business opportunity with clear numbers, terms and success stories, not just an API reference.",
+      "sociology": "Networks start inside existing communities where people already trust each other, which is why many platforms launched in one school, neighborhood or professional group. Developer communities form their own norms and leaders, and a platform that engages them early gains advocates.",
+      "firstPrinciplesContrarian": "The contrarian move is to think small: a platform that dominates one narrow network beats one that is thin everywhere. Opening APIs gives up some control, but a closed platform has to build every use case itself.",
+      "personalConnection": "Enterprise platform teams at Cisco and hyperscalers face the same problem inside the company: an internal API is worth little until other teams build on it. A PranaScan founder offering a heart-rate SDK would start with one clinic network and a single-player tool for clinicians before courting app developers.",
+      "antiPattern": "Launching a marketplace or API everywhere at once and changing developer terms once it grows. Win one atomic network first, subsidize the right side and keep partner terms stable."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "m502-07-disruption-platforms-network-effects",
+        "relationship": "builds-on",
+        "question": "How do network effects turn a solved cold start into a durable platform advantage?"
+      },
+      {
+        "targetId": "e510-01-entrepreneurial-strategy-compass",
+        "relationship": "applied-in",
+        "question": "Should a start-up collaborate with a platform's developer program or compete with the platform itself?"
+      },
+      {
+        "targetId": "be500-01-elasticity-pricing-power",
+        "relationship": "drives",
+        "question": "How does each side's price elasticity decide which side of a platform to subsidize?"
+      },
+      {
+        "targetId": "m502-06-helmer-7-powers",
+        "relationship": "foundation-for",
+        "question": "When does a solved cold start become network economies, one of Helmer's seven powers?"
+      },
+      {
+        "targetId": "a501-07-transfer-pricing",
+        "relationship": "contrasts-with",
+        "question": "How should a platform team inside a large company get credit for value its API sends to other products?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative B2B developer platform at a growth-stage company",
+      "prompt": "Your company launched a payments API six months ago with 300 sign-ups but only 12 developers in production, and merchants say there are too few integrations. You have $2 million for the next year. How do you spend it to break the cold start?",
+      "cfoAnswer": "Pick one vertical, such as independent clinics, as the atomic network, and spend there instead of everywhere. Fund five to ten launch partners with engineering help and a revenue-share bonus for their first year, because developers are the side merchants value most and they are price sensitive to integration effort. Ship a single-player tool, such as invoicing that works with no integrations, so merchants arrive before the ecosystem is full. Publish stable API terms and a public roadmap, and measure integrations live per merchant in the vertical, not total sign-ups (illustrative).",
+      "keyTakeaway": "Solve the cold start in one atomic network, subsidize the side the other side values most and keep developer terms stable."
+    },
+    "sources": [
+      "[Foster: ENTRE 510] HomeAway: Organizing the Vacation Rental Industry (Harvard Business School case, course reading; cited by title only)",
+      "[Foster: ENTRE 510] Eisenmann, Business Model Analysis for Entrepreneurs (Harvard Business School note, course reading)",
+      "[Elite MBA: Harvard Business School] Eisenmann, Parker and Van Alstyne, Strategies for Two-Sided Markets, Harvard Business Review 2006",
+      "[Elite MBA: MIT Sloan] Parker, Van Alstyne and Choudary, Platform Revolution, 2016",
+      "[Elite MBA: Andreessen Horowitz] Chen, The Cold Start Problem, 2021",
+      "[Real 10-K / Case] Apple App Store opening in July 2008 and Twitter's 2012 API limits for third-party clients, from public reporting; verify before reuse"
+    ]
+  },
+  {
+    "id": "qm501-02-decision-quality-vs-outcome",
+    "pillarId": "P3",
+    "courseCode": "QMETH 501",
+    "title": "Decision Quality versus Outcome: Resulting, Pre-Mortems and Judging Decisions by What Was Knowable",
+    "difficulty": "intermediate",
+    "tags": [
+      "decision-quality",
+      "resulting",
+      "pre-mortem",
+      "calibration",
+      "uncertainty"
+    ],
+    "hook10k": "A good decision can lead to a bad outcome and a bad decision can get lucky, so judging leaders only by results teaches the wrong lessons. Decision quality asks what was knowable at the time, what options were weighed and whether the reasoning was sound, and it can be checked before the dice are rolled.",
+    "pareto20_80": {
+      "summary": "Outcomes mix decision quality with luck, so a team that learns only from outcomes rewards lucky gambles and punishes sound bets that missed. Judge a decision by its frame, alternatives, information, values, reasoning and commitment, record your forecast before the result, run a pre-mortem to surface failure modes and score forecasts over many decisions so calibration, not any single outcome, shows who reasons well.",
+      "keyPoints": [
+        "Resulting is judging a decision by its outcome alone; ask instead what was knowable and whether the choice was sound given that information.",
+        "The six elements of decision quality are an appropriate frame, creative alternatives, relevant and reliable information, clear values and trade-offs, sound reasoning and commitment to action.",
+        "A pre-mortem imagines that the decision has failed a year from now and asks why, which surfaces risks that optimism hides.",
+        "Write the forecast and the reasoning down before the outcome, because hindsight bias rewrites what people believe they expected.",
+        "Score many forecasts with a Brier score to separate skill from luck, since a single outcome says little about the quality of one decision."
+      ],
+      "formulas": [
+        {
+          "name": "Expected value of a choice",
+          "expression": "EV = Σ p(outcome_i) × payoff_i, computed with what was knowable at decision time"
+        },
+        {
+          "name": "Outcome decomposition",
+          "expression": "Outcome = f(decision quality, luck); judge the first, not the sum"
+        },
+        {
+          "name": "Brier score",
+          "expression": "Brier = (1/N) × Σ (forecast probability − actual outcome)², where 0 is perfect and 0.25 matches a coin flip"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Post-launch reviews in most companies start from the outcome, so a lucky bet earns a promotion and a sound bet that missed earns blame, which teaches people to avoid uncertain but valuable bets.",
+      "Few teams write down their forecast before a decision, so in the review everyone remembers having seen the outcome coming."
+    ],
+    "lenses": {
+      "history": "Decision analysis grew out of Stanford in the 1960s, where Ronald Howard and colleagues separated decision quality from outcome quality. Annie Duke later popularized the word resulting, using the Seattle Seahawks' final pass call in the February 2015 Super Bowl as a decision widely judged by its result (public record, verify before reuse).",
+      "economics": "Under uncertainty the right choice maximizes expected value given known probabilities and payoffs, and variance means some good choices will lose. A manager who is punished for every losing bet will rationally choose low-variance, low-value options, which destroys value over time.",
+      "behavioralScience": "Hindsight bias makes past outcomes feel inevitable, and outcome bias makes people rate the same decision worse when it turns out badly. Pre-mortems and written forecasts are simple tools that counter both biases.",
+      "marketingNarrative": "In a review, telling the story of what was knowable and why the choice was made keeps attention on reasoning instead of blame. Leaders who explain decisions this way build teams that bring them honest forecasts and bad news early.",
+      "sociology": "Organizations that reward only outcomes teach people to hide risk and avoid ownership of uncertain bets. Teams with norms of pre-mortems and blameless reviews spread learning instead of fear.",
+      "firstPrinciplesContrarian": "The contrarian claim is that a leader with a few failed bets may be the better decision maker than one with a perfect record. Over enough decisions calibration shows up, and that is the only fair test of judgment.",
+      "personalConnection": "Engineering leaders in enterprise and hyperscaler organizations run blameless incident reviews, which judge the process rather than the person, the same principle applied to operations. A Seattle-based PranaScan founder deciding whether to pursue clinical approval would log the forecast and a pre-mortem before committing.",
+      "antiPattern": "Rewarding the lucky gamble and punishing the sound bet that missed, based only on outcomes. Write forecasts down first, run pre-mortems and judge decisions by what was knowable."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "qm500-01-hypothesis-testing-regression",
+        "relationship": "builds-on",
+        "question": "How do you tell whether a bad outcome reflects a real problem or ordinary noise?"
+      },
+      {
+        "targetId": "f502-08-real-options-stage-gate",
+        "relationship": "applied-in",
+        "question": "How does staging a bet reduce the cost of a good decision that meets a bad outcome?"
+      },
+      {
+        "targetId": "be500-04-behavioral-economics-choice-architecture",
+        "relationship": "builds-on",
+        "question": "Which behavioral biases distort how teams judge decisions after the fact?"
+      },
+      {
+        "targetId": "m510-01-executive-communication-bottom-line-up-front",
+        "relationship": "applied-in",
+        "question": "How do you explain to a board that a sound decision produced a bad result?"
+      },
+      {
+        "targetId": "mk554-06-product-portfolio-kill-criteria",
+        "relationship": "foundation-for",
+        "question": "Why do kill criteria set before launch protect a portfolio review from resulting?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative post-launch review at a mid-size software company",
+      "prompt": "Your team launched a new pricing tier after testing showed a 70% chance of lifting revenue. A competitor cut prices the same week and revenue fell 5%. The executive team wants to know who is accountable. How do you run the review?",
+      "cfoAnswer": "Separate the decision from the outcome. Show what was knowable at launch: the test results, the 70% forecast written down in advance and whether there was any signal of the competitor's move. Ask whether the frame, options, information and reasoning were sound, and identify what would have been worth learning before launch, such as a quick competitive scan. Then decide on the next move with today's information, such as holding the tier for a set period with a revenue threshold, and add the forecast to the team's running Brier score rather than blaming individuals.",
+      "keyTakeaway": "Judge the decision by what was knowable and how it was made, and track forecasts over time to separate skill from luck."
+    },
+    "sources": [
+      "[Foster: QMETH 501] Decision support sessions on simulation and modeling uncertainty, Basics of Simulation and Simulation using Crystal Ball",
+      "[Foster: QMETH 501] Introduction to decision support models, course opening session",
+      "[Elite MBA: Stanford] Howard, Decision Analysis: Practice and Promise, 1988, and Spetzler, Winter and Meyer, Decision Quality, 2016",
+      "[Elite MBA: Decision science] Duke, Thinking in Bets, 2018, on resulting",
+      "[Elite MBA: Harvard Business School] Klein, Performing a Project Premortem, Harvard Business Review 2007",
+      "[Elite MBA: Wharton] Tetlock and Gardner, Superforecasting, 2015, and the Brier score for calibration"
+    ]
+  }
+]

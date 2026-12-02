@@ -62,7 +62,8 @@ describe('Handoff Request 1: Inflection starter drills', () => {
 
 describe('Pinned data stays untouched (M-501 guard)', () => {
   it('keeps the 59-drill bank byte-identical to main at e34abd5', () => {
-    expect(DRILLS).toHaveLength(59);
+    // Wave M8 adds its 5 drills in case-gym-drills-m8.json, so the original bank file never changes.
+    expect(DRILLS.filter((d) => !d.sourceConceptSlug.startsWith('m601-'))).toHaveLength(59);
     expect(sha256('case-gym-drills.json')).toBe('4481cc3775a9a31323be9542381ffd916f6cb54a9c89ae6500f5d90b0274063c');
   });
 
@@ -87,15 +88,15 @@ describe('Pinned data stays untouched (M-501 guard)', () => {
 
 describe('Case Gym source filter', () => {
   it('splits All, MBA Drill Bank and Inflection', () => {
-    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'all')).toHaveLength(61);
-    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'bank')).toHaveLength(59);
+    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'all')).toHaveLength(66);
+    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'bank')).toHaveLength(64);
     expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'inflection').map((d) => d.id)).toEqual(['gym-gs-reader-01', 'gym-gs-amazon-01']);
   });
 
   it('renders the three source buttons with their counts', () => {
     const html = renderToString(createElement(CaseGym, { drills: DRILLS, inflectionDrills: INFLECTION_DRILLS, progress: {}, onGrade: () => {}, onOpenConcept: () => {}, now: 0 }));
     expect(html).toContain('aria-label="Drill source"');
-    for (const [src, label, n] of [['all', 'All', 61], ['bank', 'MBA Drill Bank', 59], ['inflection', 'Inflection', 2]] as const) {
+    for (const [src, label, n] of [['all', 'All', 66], ['bank', 'MBA Drill Bank', 64], ['inflection', 'Inflection', 2]] as const) {
       expect(html).toMatch(new RegExp(`data-source="${src}"[^>]*>${label}<span class="seg-count">${n}</span>`));
     }
     expect(html).toContain('role="progressbar"');

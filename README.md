@@ -1,8 +1,8 @@
 # mba-business-os
 
-A personal MBA knowledge portal: a pan-and-zoom mind map of the UW Foster MBA (5 pillars, 22 courses, 99 deep concept cards), a spaced-repetition Case Gym with 59 three-minute drills, a live 3-statement linker, a DCF and WACC studio, a cap table lab, an operations bottleneck lab, an AI product unit economics lab, and a 5-minute daily routine. It runs entirely in the browser; progress is saved in localStorage and nothing is sent anywhere.
+A personal MBA knowledge portal: a pan-and-zoom mind map of the UW Foster MBA (5 pillars, 22 courses, 104 deep concept cards), a spaced-repetition Case Gym with 64 three-minute drills, a live 3-statement linker, a DCF and WACC studio, a cap table lab, an operations bottleneck lab, an AI product unit economics lab, and a 5-minute daily routine. It runs entirely in the browser; progress is saved in localStorage and nothing is sent anywhere.
 
-Waves: M1 ACCTG 500 (15 concepts) · M2 ACCTG 501 and Pillar 2 Finance, Valuation & VC (24) · M3 Pillar 3 Strategy, Economics, Operations & Analytics (18) · M4 Pillar 4 SWE → AI Founder & Strategic PM (16) · M5 Pillar 5 Marketing, Leadership, Ethics & Board Governance (17) plus the Case Gym · M6 mind-map navigation polish · **M7 GSB + Economics gap pack (9 concepts and 9 drills)**, for 99 live concepts and 59 drills across all 22 courses.
+Waves: M1 ACCTG 500 (15 concepts) · M2 ACCTG 501 and Pillar 2 Finance, Valuation & VC (24) · M3 Pillar 3 Strategy, Economics, Operations & Analytics (18) · M4 Pillar 4 SWE → AI Founder & Strategic PM (16) · M5 Pillar 5 Marketing, Leadership, Ethics & Board Governance (17) plus the Case Gym · M6 mind-map navigation polish · M7 GSB + Economics gap pack (9 concepts and 9 drills) · **M8 gap pack for the five KB GAPs raised by Inflection (5 concepts and 5 drills)**, for 104 live concepts and 64 drills across all 22 courses.
 
 ## Quickstart (3 commands)
 
@@ -28,6 +28,8 @@ All seven waves are merged into `main`, so cloning `main` gets everything: 99 co
 6. PR #6 `feat/wave-m6-mindmap-ux-polish` (Wave M6, mind-map navigation polish)
 7. PR #7 `feat/wave-m7-gsb-and-econ-gap-pack` (Wave M7, GSB + Economics gap pack)
 
+Later, PR #9 (`feat/m501-ux-craft-overhaul`, M-501) brought the design system and the Inflection starter drills, and PR #10 (`feat/wave-m8-gap-pack`, M-601, Wave M8) brings the totals to 104 concepts, 64 Case Gym drills and 236 Vitest tests.
+
 ## Architecture
 
 ```
@@ -41,11 +43,11 @@ All seven waves are merged into `main`, so cloning `main` gets everything: 99 co
             │                                     │
             ▼                                     ▼
   data/graph.ts · data/caseGym.ts  ───────►  React views (src/components)  ◄──►  lib/storage.ts
-  99 concepts, 59 drills                     App.tsx tabs + concept drawer        localStorage, try/catch
+  104 concepts, 64 drills                    App.tsx tabs + concept drawer        localStorage, try/catch
 ```
 
 - **Content is data.** Every concept and drill lives in JSON and is validated at load time and in tests, so a bad edit fails the build instead of shipping.
-- **Engines are pure TypeScript** with no React, which keeps them unit-testable (228 Vitest tests after M-501).
+- **Engines are pure TypeScript** with no React, which keeps them unit-testable (236 Vitest tests after Wave M8).
 - **State stays in the browser.** Mastery, routine logs, Case Gym schedules and theme use `localStorage` through `lib/storage.ts`, which keeps working in memory when storage is blocked.
 - **Static build.** `vite build` with a relative base produces a `dist/` folder that runs from any static host, including GitHub Pages.
 
@@ -74,7 +76,7 @@ npm run verify     # all four, the same checks CI runs
 5. **Cap table lab (Lab #3)**: founders and an existing pool, stacked post-money SAFEs (cap and discount), a Series A with the option pool shuffle inside the pre-money, the effective pre-money, and a 1x liquidation waterfall comparing non-participating and participating preferred at any exit. Ownership uses whole basis points (largest remainder), so it always totals exactly 100.00%.
 6. **Ops bottleneck lab (Lab #4)**: a 2–6 stage pipeline with presets for a robot assembly line, the OPMGT 502 sandwich flow line, an LLM inference service and an ML labeling pipeline. Arrival rate and variability plus each stage's resources, service time and variability drive capacity (m ÷ p), the bottleneck, throughput = min(demand, capacity), utilization, cycle time, Sakasegawa queue waits, lead time and Little's Law WIP. A seeded discrete-event simulation plays the queue buildup over time, and a "double this stage" table proves non-bottleneck capacity adds zero throughput.
 7. **Unit economics lab (Lab #5)**: per-account unit economics and customer payback for AI products, with presets for the Carbon Robotics LaserWeeder seed plan, PranaScan B2C, PranaScan B2B and an enterprise AI SaaS account. Up-front price and COGS, monthly price, platform fee, serving cost with an annual decline (the GPU inference cost curve), CAC, monthly churn, discount rate and horizon drive churn-weighted, discounted LTV, LTV/CAC, churn-adjusted and simple CAC payback, recurring and blended gross margin, customer payback and value capture. A cumulative cash curve marks the payback month, a ±20% tornado ranks which driver moves LTV/CAC most, and a solver finds the monthly price that reaches 3×.
-8. **Case Gym**: 59 three-minute drills, 10 to 15 per pillar: 50 from the M-402 drill bank plus 9 from the Wave M7 gap pack. Filter by pillar, course and difficulty, start the 3-minute countdown, answer out loud, then reveal the CFO or founder answer and the anti-pattern trap (the timer reveals both when it runs out). Grade yourself Again, Good or Easy: SM-2-style scheduling (intervals 1, 6, then interval × ease; Again resets and lowers ease, Easy adds a bonus) decides when each drill comes back, saved in this browser. An Up next list orders due drills first, and every drill links straight to its concept card on the mind map.
+8. **Case Gym**: 64 three-minute drills, 10 to 17 per pillar: 50 from the M-402 drill bank, 9 from the Wave M7 gap pack and 5 from the Wave M8 gap pack. Filter by pillar, course and difficulty, start the 3-minute countdown, answer out loud, then reveal the CFO or founder answer and the anti-pattern trap (the timer reveals both when it runs out). Grade yourself Again, Good or Easy: SM-2-style scheduling (intervals 1, 6, then interval × ease; Again resets and lowers ease, Easy adds a bonus) decides when each drill comes back, saved in this browser. An Up next list orders due drills first, and every drill links straight to its concept card on the mind map.
 9. **5-minute routine**: a timer and four prompts per concept, saved in this browser, with one-click Markdown export.
 
 ## Design system (M-501)
@@ -83,7 +85,7 @@ npm run verify     # all four, the same checks CI runs
 - **Two themes.** Archival Editorial Light is the default (warm paper `#F6F5F1`, ink `#14161A`, vermilion `#B8432B`). The header toggle switches to Obsidian Dark, matching the sister app [Inflection](https://sjonnala.github.io/inflection/), and the choice is saved in `localStorage`.
 - **Type.** Geist and Geist Mono (self-hosted via `@fontsource/geist-sans` and `@fontsource/geist-mono`), tabular numbers throughout, 65ch prose measure. No emoji or dingbat glyphs in chrome; icons are 1.5px inline SVG.
 - **Motion.** Transform and opacity only: 0.97 press at 120 ms, drawers slide in from their edge, the Quick guide modal enters from scale 0.96, card lists rise in with a small stagger, and `prefers-reduced-motion` zeroes every duration.
-- **Inflection drills.** `src/data/inflection-drills.json` carries starter `gym-gs-` drills exported by Inflection, kept apart from the pinned 59-drill bank; the Case Gym filters by source (All, MBA Drill Bank, Inflection).
+- **Inflection drills.** `src/data/inflection-drills.json` carries starter `gym-gs-` drills exported by Inflection, kept apart from the pinned 59-drill bank and the Wave M8 drills; the Case Gym filters by source (All, MBA Drill Bank, Inflection).
 
 ## Layout
 
@@ -97,7 +99,9 @@ src/
   data/pillar-3-econ-mgmt502-ops-qmeth.json    23 B ECON / MGMT 502 / OPMGT 502 / QMETH / I S 500 nodes
   data/pillar-4-entre-pm-mikesell.json         16 ENTRE 510 / ENTRE 532 / ENTRE 579 / MKTG 554 nodes
   data/pillar-5-mktg-leadership-governance.json  19 MKTG 501 / MKTG 600 / MGMT 500 / MGMT 510 / B CMU 501 / MGMT 504 / MGMT 550 nodes
-  data/case-gym-drills.json  59 Case Gym drills with reconciled concept links
+  data/pillar-m8-gap-pack.json   5 Wave M8 gap nodes (MGMT 502, QMETH 501, ENTRE 510, MKTG 554, MGMT 510 / B CMU 501)
+  data/case-gym-drills.json  the original 59 Case Gym drills with reconciled concept links (pinned, unchanged since e34abd5)
+  data/case-gym-drills-m8.json  5 Wave M8 drills, one per gap concept
   data/caseGym.ts            validated drills
   data/inflection-drills.json  starter gym-gs- drills exported by Inflection (Handoff Request 1)
   data/inflectionDrills.ts   validated Inflection drills, parsed with the same parseDrills helper
@@ -115,7 +119,7 @@ src/
   lib/routineMarkdown.ts     routine log → Markdown
   components/                MindMap, ConceptDrawer, CaseGym, LinkerSandbox, DcfStudio, CapTableLab, OpsBottleneckLab, UnitEconomicsLab, RoutineScratchpad
   test/                      schema, integrity, catalog, caseGym, engine, valuation, capTable, opsBottleneck, unitEconomics, unitEconomicsLab, storage, no-any
-docs/case-gym-concept-mapping.md   drill slug → portal concept id for all 59 drills
+docs/case-gym-concept-mapping.md   drill slug → portal concept id for all 64 drills
 scripts/check-no-any.mjs           zero-any guard used by CI
 .github/workflows/                 ci.yml and pages.yml
 ```
@@ -131,8 +135,9 @@ scripts/check-no-any.mjs           zero-any guard used by CI
 - Every Wave M4 node links back into Pillars 1-3 and to another Pillar 4 course; the earlier course-level threads to ENTRE 510, ENTRE 532 and MKTG 554 now point at specific Pillar 4 concepts.
 - Every Wave M5 node links back into Pillars 1-4 and to another Pillar 5 course; the earlier course-level threads to MGMT 550, MKTG 501 and MGMT 504 now point at specific Pillar 5 concepts, and no node repeats a target.
 - Wave M7 adds 9 GSB and Economics gap concepts (FIN 502 ×2, B ECON 500 ×2, B ECON 501 ×3, MKTG 501, MGMT 500). Each links out to earlier concepts and receives at least one thread back from an earlier concept, and each has exactly one matching drill on its own course.
-- The outer ring keeps all 99 concept dots at least 45px apart (ring radius 740) and every label end inside the auto-fit view.
-- All 59 Case Gym drills resolve to a real concept on the same pillar (59/59), 10 to 15 per pillar; only `gym-p5-05` links across courses, by design. SM-2 intervals, ease floors, queue order and storage round-trips are tested.
+- Wave M8 (M-601) adds 5 concepts for the KB GAPs raised by Inflection (MGMT 502, QMETH 501, ENTRE 510, MKTG 554, MGMT 510 / B CMU 501). Each fills all 8 lenses, threads out to at least 2 earlier concepts, cites at least one Foster source and has exactly one matching drill on its own course. They live in their own data files so the six pillar files and the 59-drill bank stay byte-identical, which means no earlier concept threads back to them yet. The 104-concept set hash is pinned in `src/test/gapPackM8.test.ts`.
+- The outer ring keeps all 104 concept dots at least 45px apart (ring radius 780) and every label end inside the auto-fit view.
+- All 64 Case Gym drills resolve to a real concept on the same pillar (64/64), 10 to 17 per pillar; only `gym-p5-05` links across courses, by design. SM-2 intervals, ease floors, queue order and storage round-trips are tested.
 - The unit economics lab matches closed-form LTV (with and without discounting), churn-adjusted payback and serving-cost decline, reproduces the Carbon Robotics seed-plan margin (≈ 70.8%) and 36-month customer payback, and keeps LTV/CAC monotonic in price, churn and CAC across 200 seeded random inputs.
 - The ops lab reproduces the sandwich line (60 / 40 / 120 per hour, 67% / 100% / 33% utilization, 3-minute minimum lead time), matches M/M/1 waits, shows zero throughput gain from every non-bottleneck in every preset, and its simulation obeys Little's Law within 5%.
 - The DCF reproduces hand-computed FCFF and Gordon values, rejects WACC ≤ g, and the 5 × 5 grid moves the right way in both directions.
@@ -154,4 +159,7 @@ scripts/check-no-any.mjs           zero-any guard used by CI
 - The Case Gym drill bank proposed concept slugs before the portal ids existed; Wave M5 maps all 50 to real ids and keeps the original slug as `sourceConceptSlug` (see `docs/case-gym-concept-mapping.md`).
 - Wave M7 (M-209) closes gaps mapped from two public videos, *Everything I Learned at Stanford Business School in 28 Minutes* and *The Entire Economics Degree in 20 Minutes*. No MBA course folder was read for this wave, so its `[Foster: ...]` sources name the course whose scope each concept extends, and the content rests on standard texts and public records (SVB 2023, the 2022 UK gilt episode, US chip export controls, UPI and India's DPDP Act 2023), marked "verify before reuse". Cisco and NVIDIA appear only through public market history, and no student or TA names appear.
 - The 9 Wave M7 drills had no M-402 slug, so their `sourceConceptSlug` uses an `m209-` slug.
+- Wave M8 (M-601) draws on the allow-listed MGMT 502, ENTRE 510, MKTG 554 and QMETH 501 course folders, cited by reading or session title only. No MGMT 510 or B CMU 501 folder was found, so the managing-up concept cites that course by title and rests on standard texts. Public records (Intel's memory exit, Google Area 120, Google Reader and Stadia, the App Store launch, Twitter's 2012 API limits, Super Bowl XLIX) are marked "verify before reuse", executives are referred to by role, and no student or TA names appear.
+- The 5 Wave M8 drills use an `m601-` slug in `sourceConceptSlug`.
+- The two Inflection starter drills had a lowercase word after "Facing" in their question ("app Store", "h1 2002"); M-601 capitalized both and noted the edit in the file.
 - MGMT 510 and B CMU 501 share one course slot, which is how the catalog reaches 22 courses.

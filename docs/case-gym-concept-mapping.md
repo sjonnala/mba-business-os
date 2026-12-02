@@ -1,6 +1,6 @@
 # Case Gym concept mapping (Wave M5)
 
-The M-402 drill bank proposed concept slugs before the portal ids were checked. Wave M5 maps every one of the 50 drills to a real concept id. Wave M7 (M-209) adds 9 drills written against the new gap-pack concepts, with `m209-` slugs, and `src/test/caseGym.test.ts` asserts that all 59 resolve.
+The M-402 drill bank proposed concept slugs before the portal ids were checked. Wave M5 maps every one of the 50 drills to a real concept id. Wave M7 (M-209) adds 9 drills written against the new gap-pack concepts, with `m209-` slugs, and Wave M8 (M-601) adds 5 more with `m601-` slugs in `src/data/case-gym-drills-m8.json`. `src/test/caseGym.test.ts` asserts that all 64 resolve.
 
 One link crosses courses: `gym-p5-05` is a MGMT 500 drill on succession, and it links to the MGMT 550 succession concept because Pillar 5 covers succession there.
 
@@ -70,3 +70,13 @@ One link crosses courses: `gym-p5-05` is a MGMT 500 drill on succession, and it 
 | gym-p3-15 | `m209-becon501-development-institutions-dpi` | `be501-05-development-institutions-dpi` |
 | gym-p5-11 | `m209-mktg501-blue-ocean-brand-channel-icp` | `mk501-05-blue-ocean-brand-archetypes-channel-icp` |
 | gym-p5-12 | `m209-mgmt500-eq-servant-leadership-network` | `m500-04-eq-servant-leadership-network-capital` |
+
+## Wave M8 additions (M-601)
+
+| Drill | Slug | Portal concept id |
+| --- | --- | --- |
+| gym-p3-16 | `m601-mgmt502-corporate-venturing-resource-allocation` | `m502-08-corporate-venturing-resource-allocation` |
+| gym-p3-17 | `m601-qmeth501-decision-quality-vs-outcome` | `qm501-02-decision-quality-vs-outcome` |
+| gym-p4-11 | `m601-entre510-platform-cold-start-developer-ecosystems` | `e510-05-platform-cold-start-developer-ecosystems` |
+| gym-p4-12 | `m601-mktg554-product-portfolio-kill-criteria` | `mk554-06-product-portfolio-kill-criteria` |
+| gym-p5-13 | `m601-mgmt510-managing-up-executive-sponsorship` | `m510-03-managing-up-executive-sponsorship` |
