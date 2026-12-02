@@ -8,7 +8,7 @@ export const GUIDE_STEPS: { title: string; body: string }[] = [
     body: 'Start here. Click the hub, a pillar or a course to open its overview, then a concept dot to read it. Threads to related concepts appear only around what you focus on, and Auto-fit brings the whole map back.',
   },
   {
-    title: '99 concepts',
+    title: '104 concepts',
     body: 'Each concept card gives the 10-K hook, the 20/80 rule, a reality check, eight lenses and a boardroom drill. Mark it reviewed or mastered and the map tracks your progress.',
   },
   {

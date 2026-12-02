@@ -4,6 +4,7 @@ import rawP2 from './pillar-2-fin502-entre557-entre542.json';
 import rawP3 from './pillar-3-econ-mgmt502-ops-qmeth.json';
 import rawP4 from './pillar-4-entre-pm-mikesell.json';
 import rawP5 from './pillar-5-mktg-leadership-governance.json';
+import rawM8 from './pillar-m8-gap-pack.json';
 import { COURSES, PILLARS } from './catalog';
 import { checkGraphIntegrity, parseConcepts, type ConceptNode } from '../schema/knowledgeGraph';
 
@@ -15,6 +16,8 @@ export const CONCEPTS: readonly ConceptNode[] = [
   ...parseConcepts(rawP3),
   ...parseConcepts(rawP4),
   ...parseConcepts(rawP5),
+  // Wave M8 gap pack (M-601): five concepts filling the KB GAPs raised by Inflection.
+  ...parseConcepts(rawM8),
 ];
 
 export const INTEGRITY = checkGraphIntegrity(CONCEPTS, COURSES, PILLARS);

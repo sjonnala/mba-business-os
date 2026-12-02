@@ -6,7 +6,8 @@
   "minutesPerDrill": 10,
   "notes": [
     "Figures marked (illustrative) come from a simulated run; (public record) facts: verify before reuse.",
-    "Both drills were exported unedited by Inflection's own exporter (store.exportDrills, src/engine/drillExport.ts in sjonnala/inflection at 8eca129) from fresh default-seed runs: gym-gs-reader-01 from a Google Reader run that played move M4 (value instrumentation) and gym-gs-amazon-01 from an Amazon run that played move A3 (negative working-capital flywheel). Each passes Inflection's validateDrill with zero violations.",
+    "Both drills were exported by Inflection's own exporter (store.exportDrills, src/engine/drillExport.ts in sjonnala/inflection at 8eca129) from fresh default-seed runs: gym-gs-reader-01 from a Google Reader run that played move M4 (value instrumentation) and gym-gs-amazon-01 from an Amazon run that played move A3 (negative working-capital flywheel). Each passes Inflection's validateDrill with zero violations.",
+    "M-601 (Wave M8) made one edit after export: capitalized the lowercase first word after \"Facing\" in both questions (\"app Store\" to \"App Store\", \"h1 2002\" to \"H1 2002\"), a casing slip in the exporter's question template. No other field changed.",
     "pillarId and courseCode match src/data/pillar-1b-acctg501-managerial.json (a501-07-transfer-pricing, P1, ACCTG 501) and src/data/pillar-1a-acctg500-financial.json (a500-04-balance-sheet-working-capital, P1, ACCTG 500)."
   ],
   "drills": [
@@ -17,7 +18,7 @@
       "title": "Google Reader drill: Transfer Pricing Between Divisions",
       "difficulty": "intermediate",
       "scenario": "You are the general manager of a product inside a large company in the Google Reader case during H2 2008 (public record). The signal on your desk: App Store opens (2008-07-10) (public record). Your kill meter and resources come from a simulated run (illustrative).",
-      "question": "Facing app Store opens (2008-07-10), what do you do next and what evidence do you bring?",
+      "question": "Facing App Store opens (2008-07-10), what do you do next and what evidence do you bring?",
       "cfoFounderAnswer": "With idle capacity, the minimum transfer price is variable cost, and allocated fixed cost is irrelevant. Apply Transfer Pricing Between Divisions before the next review, using only what was knowable in H2 2008. Put the miss and the plan in the first sentence, then the ask.",
       "antiPatternTrap": "Defending the plan with hindsight or affection instead of evidence leadership can check. A decision judged only by its outcome teaches the wrong lesson.",
       "relatedConceptId": "a501-07-transfer-pricing",
@@ -30,7 +31,7 @@
       "title": "Amazon drill: Balance Sheet Anatomy & Working Capital",
       "difficulty": "intermediate",
       "scenario": "You are the chief executive of a venture-backed company in the Amazon case during H1 2002 (public record). The signal on your desk: H1 2002: the kill meter moved -37 points in one turn (public record). Your kill meter and resources come from a simulated run (illustrative).",
-      "question": "Facing h1 2002: the kill meter moved -37 points in one turn, what do you do next and what evidence do you bring?",
+      "question": "Facing H1 2002: the kill meter moved -37 points in one turn, what do you do next and what evidence do you bring?",
       "cfoFounderAnswer": "Growth with a long cash conversion cycle consumes cash in proportion to revenue. Apply Balance Sheet Anatomy & Working Capital before the next review, using only what was knowable in H1 2002. Put the miss and the plan in the first sentence, then the ask.",
       "antiPatternTrap": "Defending the plan with hindsight or affection instead of evidence leadership can check. A decision judged only by its outcome teaches the wrong lesson.",
       "relatedConceptId": "a500-04-balance-sheet-working-capital",

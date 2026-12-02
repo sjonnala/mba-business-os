@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "source": "M-601 Wave M8 gap pack",
+  "title": "Wave M8 Case Gym Drills (5)",
+  "drillCount": 5,
+  "minutesPerDrill": 3,
+  "notes": [
+    "Figures marked (illustrative) are teaching numbers, not disclosures.",
+    "One drill per Wave M8 gap concept. These are kept in their own file so the original 59-drill bank stays byte-for-byte unchanged.",
+    "sourceConceptSlug carries an m601- slug for traceability."
+  ],
+  "drills": [
+    {
+      "id": "gym-p3-16",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "The incubator bet that planning wants back",
+      "difficulty": "advanced",
+      "scenario": "An 8-person internal venture has 40,000 weekly users and no revenue. Annual planning asks every team to justify headcount, fully loaded cost is $250,000 per head and the hurdle rate is 10% (illustrative).",
+      "question": "How do you defend the bet without losing the allocation committee?",
+      "cfoFounderAnswer": "Name the cost first: $2.0 million a year and a $200,000 capital charge. Offer three heads back now, keep five for two quarters against one gate metric such as 15% of users on a paid pilot, and agree the end state if the gate is missed, such as handing it to a partner team or open-sourcing it. A staged plan with a stop point turns the committee from judge into co-owner.",
+      "antiPatternTrap": "Asking for the full team on the strength of the vision, with no milestone or end state, and getting cut in the first cost review.",
+      "relatedConceptId": "m502-08-corporate-venturing-resource-allocation",
+      "sourceConceptSlug": "m601-mgmt502-corporate-venturing-resource-allocation"
+    },
+    {
+      "id": "gym-p3-17",
+      "pillarId": "P3",
+      "courseCode": "QMETH 501",
+      "title": "The sound pricing call that met a price war",
+      "difficulty": "intermediate",
+      "scenario": "A new pricing tier launched after tests gave it a 70% chance of lifting revenue, with that forecast written down. A competitor cut prices the same week and revenue fell 5% (illustrative).",
+      "question": "The executive team wants someone held accountable. How do you run the review?",
+      "cfoFounderAnswer": "Separate decision from outcome. Show what was knowable at launch, the written 70% forecast and whether any signal of the competitor's move existed. Judge the frame, options, information and reasoning, note what a cheap competitive scan might have added, then decide the next move with today's data, such as holding the tier for a set period against a revenue threshold. Add the forecast to the team's running Brier score instead of blaming a person.",
+      "antiPatternTrap": "Resulting: punishing a well-reasoned bet because of a bad outcome, which teaches the team to avoid uncertain but valuable bets.",
+      "relatedConceptId": "qm501-02-decision-quality-vs-outcome",
+      "sourceConceptSlug": "m601-qmeth501-decision-quality-vs-outcome"
+    },
+    {
+      "id": "gym-p4-11",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 510",
+      "title": "The payments API nobody integrates",
+      "difficulty": "advanced",
+      "scenario": "A payments API launched six months ago has 300 developer sign-ups but only 12 in production, and merchants say there are too few integrations. The budget for next year is $2 million (illustrative).",
+      "question": "How do you spend it to break the cold start?",
+      "cfoFounderAnswer": "Pick one vertical, such as independent clinics, as the atomic network. Fund five to ten launch partners with engineering help and a first-year revenue-share bonus, because developers are the side merchants value most and they are sensitive to integration effort. Ship a single-player tool such as invoicing that works with no integrations, publish stable API terms, and track live integrations per merchant in that vertical rather than total sign-ups.",
+      "antiPatternTrap": "Spreading the budget across every vertical and counting sign-ups, so no single network ever reaches the density where it works.",
+      "relatedConceptId": "e510-05-platform-cold-start-developer-ecosystems",
+      "sourceConceptSlug": "m601-entre510-platform-cold-start-developer-ecosystems"
+    },
+    {
+      "id": "gym-p4-12",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "The product that missed its own kill line",
+      "difficulty": "intermediate",
+      "scenario": "Product D has 9 of a portfolio's 60 engineers, flat usage for a year and a loyal community. It launched with a kill line of 1 million weekly users by month 18 and sits at 400,000 in month 20 (illustrative).",
+      "question": "What do you recommend at the portfolio review?",
+      "cfoFounderAnswer": "It missed its own pre-agreed bar by a wide margin, so the default is to stop it. Show the opportunity cost of moving 9 engineers to the product with the highest value per engineer, then plan the sunset like a launch in reverse: six months' notice, data export, a migration offer and a clear note to the community. Anyone arguing to keep it must propose a smaller team and a new dated threshold, not an open-ended reprieve.",
+      "antiPatternTrap": "Keeping a product alive because the team still believes in it, with no threshold set before launch and no count of what the engineers could do elsewhere.",
+      "relatedConceptId": "mk554-06-product-portfolio-kill-criteria",
+      "sourceConceptSlug": "m601-mktg554-product-portfolio-kill-criteria"
+    },
+    {
+      "id": "gym-p5-13",
+      "pillarId": "P5",
+      "courseCode": "MGMT 510 / B CMU 501",
+      "title": "The sponsor who left in a reorg",
+      "difficulty": "intermediate",
+      "scenario": "The VP who funded your 12-person team moved to another division in a reorg. The new VP has never heard of your product and reviews every team's headcount in three weeks (illustrative).",
+      "question": "What do you do in the first ten days?",
+      "cfoFounderAnswer": "Get 20 minutes in week one and lead with one sentence on what the product does for the new VP's stated goals, backed by one number such as the teams or customers that depend on it. Bring a decision-ready plan with next quarter's delivery, one resource ask and the cost of a cut. Brief your other senior supporters so the new VP hears the value from someone else, and ask the former sponsor for a warm introduction.",
+      "antiPatternTrap": "Relying on a single sponsor and waiting for the new leader to ask, so the first time they hear of the team is in the headcount review.",
+      "relatedConceptId": "m510-03-managing-up-executive-sponsorship",
+      "sourceConceptSlug": "m601-mgmt510-managing-up-executive-sponsorship"
+    }
+  ]
+}

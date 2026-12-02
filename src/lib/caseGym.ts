@@ -1,5 +1,5 @@
 /**
- * Spaced-repetition Case Gym: a typed parser for the drill bank (59 drills after Wave M7), SM-2-style scheduling with three
+ * Spaced-repetition Case Gym: a typed parser for the drill bank (64 drills after Wave M8), SM-2-style scheduling with three
  * self-grades (Again, Good, Easy), queue ordering and filters. Pure functions; storage lives in storage.ts.
  */
 import { DIFFICULTIES, PILLAR_IDS, type Difficulty, type PillarId } from '../schema/knowledgeGraph';
@@ -201,7 +201,7 @@ export function isCardState(v: unknown): v is CardState {
   );
 }
 
-/** Case Gym source filter (M-501): the 59-drill MBA bank, Inflection's gym-gs- exports, or both. */
+/** Case Gym source filter (M-501): the 64-drill MBA bank, Inflection's gym-gs- exports, or both. */
 export const DRILL_SOURCES = ['all', 'bank', 'inflection'] as const;
 export type DrillSource = (typeof DRILL_SOURCES)[number];
 
