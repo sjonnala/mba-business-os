@@ -9,6 +9,7 @@ import {
   type DcfInputs,
   type DcfInputSpec,
 } from '../lib/valuation';
+import { StatusMark } from './Icon';
 
 const pctText = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
 const money = (v: number) => {
@@ -77,7 +78,8 @@ export function DcfStudio() {
           terminal growth. Every default is an <em>illustrative</em> company, not a real filing. Push terminal growth toward WACC to see the guard.
         </p>
         <div className={`badge ${result.ok ? 'ok' : 'bad'}`} role="status">
-          {result.ok ? `✓ WACC ${pctText(capital.wacc, 2)} > g ${inputs.terminalGrowthPct.toFixed(1)}%` : '✗ WACC ≤ g: no terminal value'}
+          <StatusMark ok={result.ok} />
+          {result.ok ? `WACC ${pctText(capital.wacc, 2)} > g ${inputs.terminalGrowthPct.toFixed(1)}%` : 'WACC ≤ g: no terminal value'}
         </div>
       </div>
 

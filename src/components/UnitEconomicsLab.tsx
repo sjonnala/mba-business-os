@@ -8,6 +8,7 @@ import {
   type UnitEconInputs,
   type UnitEconPreset,
 } from '../lib/unitEconomics';
+import { StatusMark } from './Icon';
 
 function usd(v: number): string {
   if (!Number.isFinite(v)) return '∞';
@@ -136,7 +137,8 @@ export function UnitEconomicsLab() {
           <em>heuristics</em>, and every preset says which numbers are <em>illustrative</em>.
         </p>
         <div className={`badge ${healthy ? 'ok' : 'bad'}`} role="status">
-          {!result ? '✗ Check inputs' : healthy ? `✓ LTV/CAC ${ratio(result.ltvToCac)}, payback ${months(result.cacPaybackMonths)}` : `✗ LTV/CAC ${ratio(result.ltvToCac)}, payback ${months(result.cacPaybackMonths)}`}
+          <StatusMark ok={!!result && healthy} />
+          {!result ? 'Check inputs' : healthy ? `LTV/CAC ${ratio(result.ltvToCac)}, payback ${months(result.cacPaybackMonths)}` : `LTV/CAC ${ratio(result.ltvToCac)}, payback ${months(result.cacPaybackMonths)}`}
         </div>
       </div>
 

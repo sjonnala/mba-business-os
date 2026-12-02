@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { coursesToReveal, filterBrowseTree, levelOf, masteryTally, type BrowsePillar, type MapSelection, type NodeRef } from '../lib/mapNavigation';
 import type { MasteryMap } from '../lib/storage';
+import { Icon } from './Icon';
 
 interface BrowseTreeProps {
   tree: readonly BrowsePillar[];
@@ -55,7 +56,7 @@ export function BrowseTree({ tree, mastery, selection, expanded, filtering, onTo
                         disabled={filtering}
                         onClick={() => onToggleCourse(course.id)}
                       >
-                        {open ? '▾' : '▸'}
+                        <Icon name={open ? 'chevron-down' : 'chevron-right'} size={14} />
                       </button>
                       <button
                         type="button"

@@ -200,3 +200,35 @@ export function isCardState(v: unknown): v is CardState {
     (k) => typeof c[k] === 'number' && Number.isFinite(c[k]),
   );
 }
+
+/** Case Gym source filter (M-501): the 59-drill MBA bank, Inflection's gym-gs- exports, or both. */
+export const DRILL_SOURCES = ['all', 'bank', 'inflection'] as const;
+export type DrillSource = (typeof DRILL_SOURCES)[number];
+
+export const DRILL_SOURCE_LABEL: Record<DrillSource, string> = { all: 'All', bank: 'MBA Drill Bank', inflection: 'Inflection' };
+
+/** Inflection exports always carry the gym-gs- id prefix; the MBA bank uses gym-p<n>-. */
+export function isInflectionDrill(d: Pick<Drill, 'id'>): boolean {
+  return d.id.startsWith('gym-gs-');
+}
+
+export function drillsForSource(bank: readonly Drill[], inflection: readonly Drill[], source: DrillSource): Drill[] {
+  if (source === 'bank') return [...bank];
+  if (source === 'inflection') return [...inflection];
+  return [...bank, ...inflection];
+}
+
+/** What each grade would schedule next, in days, for the SM-2 interval preview pills. */
+export function previewIntervals(card: CardState | undefined, now: number): Record<Grade, number> {
+  return {
+    again: schedule(card, 'again', now).intervalDays,
+    good: schedule(card, 'good', now).intervalDays,
+    easy: schedule(card, 'easy', now).intervalDays,
+  };
+}
+
+export function intervalLabel(days: number): string {
+  if (days < 30) return `${days}d`;
+  if (days < 365) return `${Math.round(days / 30)}mo`;
+  return `${(days / 365).toFixed(1)}y`;
+}
