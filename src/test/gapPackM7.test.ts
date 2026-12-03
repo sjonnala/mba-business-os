@@ -20,9 +20,9 @@ const GAP_PACK: ReadonlyArray<readonly [string, string]> = [
 const GAP_IDS = new Set(GAP_PACK.map(([id]) => id));
 
 describe('Wave M7 GSB + Economics gap pack', () => {
-  it('adds all 9 concepts on the expected courses (104 in total after Wave M8)', () => {
+  it('adds all 9 concepts on the expected courses (106 in total after Wave M9)', () => {
     for (const [id, course] of GAP_PACK) expect(conceptById(id)?.courseCode, id).toBe(course);
-    expect(CONCEPTS).toHaveLength(104);
+    expect(CONCEPTS).toHaveLength(106);
   });
 
   it('fills every lens except where a lens is deliberately skipped, and keeps Personal connection concrete', () => {
@@ -57,18 +57,18 @@ describe('Wave M7 GSB + Economics gap pack', () => {
       expect(drills[0]?.courseCode, id).toBe(course);
       expect(drills[0]?.sourceConceptSlug.startsWith('m209-'), id).toBe(true);
     }
-    expect(DRILLS.filter((d) => conceptById(d.relatedConceptId) !== undefined)).toHaveLength(64);
+    expect(DRILLS.filter((d) => conceptById(d.relatedConceptId) !== undefined)).toHaveLength(66);
   });
 
-  it('lists all 104 concepts in the browse sidebar', () => {
+  it('lists all 106 concepts in the browse sidebar', () => {
     const listed = BROWSE_TREE.flatMap((p) => p.courses.flatMap((c) => c.concepts.map((k) => k.id)));
-    expect(listed).toHaveLength(104);
+    expect(listed).toHaveLength(106);
     for (const [id] of GAP_PACK) expect(listed, id).toContain(id);
   });
 
-  it('keeps all 104 outer-ring dots at least 45px apart and every label end inside the auto-fit view', () => {
+  it('keeps all 106 outer-ring dots at least 45px apart and every label end inside the auto-fit view', () => {
     const concepts = MAP_LAYOUT.nodes.filter((n) => n.kind === 'concept');
-    expect(concepts).toHaveLength(104);
+    expect(concepts).toHaveLength(106);
     const angles = concepts.map((n) => n.angle).sort((a, b) => a - b);
     const arc = (deg: number) => (deg * Math.PI * RADII.concept) / 180;
     for (let i = 1; i < angles.length; i += 1) expect(arc((angles[i] ?? 0) - (angles[i - 1] ?? 0))).toBeGreaterThan(45);

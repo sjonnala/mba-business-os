@@ -1,8 +1,8 @@
 # mba-business-os
 
-A personal MBA knowledge portal: a pan-and-zoom mind map of the UW Foster MBA (5 pillars, 22 courses, 104 deep concept cards), a spaced-repetition Case Gym with 64 three-minute drills, a live 3-statement linker, a DCF and WACC studio, a cap table lab, an operations bottleneck lab, an AI product unit economics lab, and a 5-minute daily routine. It runs entirely in the browser; progress is saved in localStorage and nothing is sent anywhere.
+A personal MBA knowledge portal: a pan-and-zoom mind map of the UW Foster MBA (5 pillars, 22 courses, 106 deep concept cards), a spaced-repetition Case Gym with 66 three-minute drills, a live 3-statement linker, a DCF and WACC studio, a cap table lab, an operations bottleneck lab, an AI product unit economics lab, and a 5-minute daily routine. It runs entirely in the browser; progress is saved in localStorage and nothing is sent anywhere.
 
-Waves: M1 ACCTG 500 (15 concepts) · M2 ACCTG 501 and Pillar 2 Finance, Valuation & VC (24) · M3 Pillar 3 Strategy, Economics, Operations & Analytics (18) · M4 Pillar 4 SWE → AI Founder & Strategic PM (16) · M5 Pillar 5 Marketing, Leadership, Ethics & Board Governance (17) plus the Case Gym · M6 mind-map navigation polish · M7 GSB + Economics gap pack (9 concepts and 9 drills) · **M8 gap pack for the five KB GAPs raised by Inflection (5 concepts and 5 drills)**, for 104 live concepts and 64 drills across all 22 courses.
+Waves: M1 ACCTG 500 (15 concepts) · M2 ACCTG 501 and Pillar 2 Finance, Valuation & VC (24) · M3 Pillar 3 Strategy, Economics, Operations & Analytics (18) · M4 Pillar 4 SWE → AI Founder & Strategic PM (16) · M5 Pillar 5 Marketing, Leadership, Ethics & Board Governance (17) plus the Case Gym · M6 mind-map navigation polish · M7 GSB + Economics gap pack (9 concepts and 9 drills) · M8 gap pack for the five KB GAPs raised by Inflection (5 concepts and 5 drills) · **M9 forensic accounting and ethics gap pack for Inflection's Forensic Bench (2 ACCTG 500 concepts and 2 drills)**, for 106 live concepts and 66 drills across all 22 courses.
 
 ## Quickstart (3 commands)
 
@@ -28,7 +28,7 @@ All seven waves are merged into `main`, so cloning `main` gets everything: 99 co
 6. PR #6 `feat/wave-m6-mindmap-ux-polish` (Wave M6, mind-map navigation polish)
 7. PR #7 `feat/wave-m7-gsb-and-econ-gap-pack` (Wave M7, GSB + Economics gap pack)
 
-Later, PR #9 (`feat/m501-ux-craft-overhaul`, M-501) brought the design system and the Inflection starter drills, and PR #10 (`feat/wave-m8-gap-pack`, M-601, Wave M8) brings the totals to 104 concepts, 64 Case Gym drills and 236 Vitest tests.
+Later, PR #9 (`feat/m501-ux-craft-overhaul`, M-501) brought the design system and the Inflection starter drills, PR #10 (`feat/wave-m8-gap-pack`, M-601, Wave M8) brought the totals to 104 concepts, 64 Case Gym drills and 236 Vitest tests, and PR #11 (`feat/wave-m9-forensic-pack`, M-701, Wave M9) brings them to 106 concepts and 66 Case Gym drills.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ Later, PR #9 (`feat/m501-ux-craft-overhaul`, M-501) brought the design system an
             │                                     │
             ▼                                     ▼
   data/graph.ts · data/caseGym.ts  ───────►  React views (src/components)  ◄──►  lib/storage.ts
-  104 concepts, 64 drills                    App.tsx tabs + concept drawer        localStorage, try/catch
+  106 concepts, 66 drills                    App.tsx tabs + concept drawer        localStorage, try/catch
 ```
 
 - **Content is data.** Every concept and drill lives in JSON and is validated at load time and in tests, so a bad edit fails the build instead of shipping.
@@ -119,7 +119,7 @@ src/
   lib/routineMarkdown.ts     routine log → Markdown
   components/                MindMap, ConceptDrawer, CaseGym, LinkerSandbox, DcfStudio, CapTableLab, OpsBottleneckLab, UnitEconomicsLab, RoutineScratchpad
   test/                      schema, integrity, catalog, caseGym, engine, valuation, capTable, opsBottleneck, unitEconomics, unitEconomicsLab, storage, no-any
-docs/case-gym-concept-mapping.md   drill slug → portal concept id for all 64 drills
+docs/case-gym-concept-mapping.md   drill slug → portal concept id for all 66 drills
 scripts/check-no-any.mjs           zero-any guard used by CI
 .github/workflows/                 ci.yml and pages.yml
 ```
@@ -136,7 +136,8 @@ scripts/check-no-any.mjs           zero-any guard used by CI
 - Every Wave M5 node links back into Pillars 1-4 and to another Pillar 5 course; the earlier course-level threads to MGMT 550, MKTG 501 and MGMT 504 now point at specific Pillar 5 concepts, and no node repeats a target.
 - Wave M7 adds 9 GSB and Economics gap concepts (FIN 502 ×2, B ECON 500 ×2, B ECON 501 ×3, MKTG 501, MGMT 500). Each links out to earlier concepts and receives at least one thread back from an earlier concept, and each has exactly one matching drill on its own course.
 - Wave M8 (M-601) adds 5 concepts for the KB GAPs raised by Inflection (MGMT 502, QMETH 501, ENTRE 510, MKTG 554, MGMT 510 / B CMU 501). Each fills all 8 lenses, threads out to at least 2 earlier concepts, cites at least one Foster source and has exactly one matching drill on its own course. They live in their own data files so the six pillar files and the 59-drill bank stay byte-identical, which means no earlier concept threads back to them yet. The 104-concept set hash is pinned in `src/test/gapPackM8.test.ts`.
-- The outer ring keeps all 104 concept dots at least 45px apart (ring radius 780) and every label end inside the auto-fit view.
+- Wave M9 (M-701) adds 2 ACCTG 500 forensic concepts for the KB GAPs logged by Inflection's Forensic Bench: `a500-16-forensic-distress-manipulation-scores` (Altman Z, Piotroski F, Beneish M, common-size signatures) and `a500-17-earnings-management-incentive-kink` (real versus accrual earnings management, reversals, the Graham-Harvey-Rajgopal survey and the Burgstahler-Dichev kink). Same pattern as Wave M8: new data files only (`pillar-m9-forensic-pack.json`, `case-gym-drills-m9.json`), so earlier files stay byte-identical. The 106-concept set hash `sha256:7009691036c5da76a356ecdfad7b53ce173c3bc73bbcb51f87543f56a7259904` is pinned in `src/test/gapPackM9.test.ts`.
+- The outer ring keeps all 106 concept dots at least 45px apart (ring radius 780, about 46.2px) and every label end inside the auto-fit view.
 - All 64 Case Gym drills resolve to a real concept on the same pillar (64/64), 10 to 17 per pillar; only `gym-p5-05` links across courses, by design. SM-2 intervals, ease floors, queue order and storage round-trips are tested.
 - The unit economics lab matches closed-form LTV (with and without discounting), churn-adjusted payback and serving-cost decline, reproduces the Carbon Robotics seed-plan margin (≈ 70.8%) and 36-month customer payback, and keeps LTV/CAC monotonic in price, churn and CAC across 200 seeded random inputs.
 - The ops lab reproduces the sandwich line (60 / 40 / 120 per hour, 67% / 100% / 33% utilization, 3-minute minimum lead time), matches M/M/1 waits, shows zero throughput gain from every non-bottleneck in every preset, and its simulation obeys Little's Law within 5%.

@@ -15,6 +15,9 @@ const GAP_PACK: ReadonlyArray<readonly [string, string]> = [
   ['qm501-02-decision-quality-vs-outcome', 'QMETH 501'],
 ];
 const GAP_IDS = new Set(GAP_PACK.map(([id]) => id));
+/** Wave M9 (M-701) concepts, added after this pack; excluded where a check pins the 104-concept Wave M8 set. */
+const M9_IDS = new Set(['a500-16-forensic-distress-manipulation-scores', 'a500-17-earnings-management-incentive-kink']);
+const M8_SET = CONCEPTS.filter((c) => !M9_IDS.has(c.id));
 
 /**
  * Inflection's concept-set hash: sha256 over ASCII-sorted "id|pillarId|courseCode\n" lines, the same algorithm as
@@ -28,15 +31,16 @@ const HASH_99_AT_E34ABD5 = 'sha256:32c0b82ac5da7443b879ff167bd4bf05d7404d2b21398
 const HASH_104_WAVE_M8 = 'sha256:5a2c7b0da3ef664f566888c75ab27e8c90fa4271ec271842f04db590eb458b47';
 
 describe('Wave M8 gap pack (M-601)', () => {
-  it('adds all 5 KB GAP concepts on the expected courses, for 104 in total, with a clean graph', () => {
+  it('adds all 5 KB GAP concepts on the expected courses, for 104 in the Wave M8 set (106 after Wave M9), with a clean graph', () => {
     for (const [id, course] of GAP_PACK) expect(conceptById(id)?.courseCode, id).toBe(course);
-    expect(CONCEPTS).toHaveLength(104);
+    expect(M8_SET).toHaveLength(104);
+    expect(CONCEPTS).toHaveLength(106);
     expect(INTEGRITY.errors).toEqual([]);
   });
 
   it('pins the 104-concept set hash and keeps the 99-concept hash for the original set', () => {
-    expect(conceptSetHash(CONCEPTS)).toBe(HASH_104_WAVE_M8);
-    expect(conceptSetHash(CONCEPTS.filter((c) => !GAP_IDS.has(c.id)))).toBe(HASH_99_AT_E34ABD5);
+    expect(conceptSetHash(M8_SET)).toBe(HASH_104_WAVE_M8);
+    expect(conceptSetHash(M8_SET.filter((c) => !GAP_IDS.has(c.id)))).toBe(HASH_99_AT_E34ABD5);
   });
 
   it('fills all 8 lenses, carries a formula and keeps Personal connection concrete', () => {
@@ -74,13 +78,13 @@ describe('Wave M8 gap pack (M-601)', () => {
       expect(drills[0]?.courseCode, id).toBe(course);
       expect(drills[0]?.sourceConceptSlug.startsWith('m601-'), id).toBe(true);
     }
-    expect(DRILLS).toHaveLength(64);
-    expect(DRILLS.length + INFLECTION_DRILLS.length).toBe(66);
+    expect(DRILLS).toHaveLength(66);
+    expect(DRILLS.length + INFLECTION_DRILLS.length).toBe(68);
   });
 
   it('lists all 5 new concepts in the browse sidebar', () => {
     const listed = BROWSE_TREE.flatMap((p) => p.courses.flatMap((c) => c.concepts.map((k) => k.id)));
-    expect(listed).toHaveLength(104);
+    expect(listed).toHaveLength(106);
     for (const [id] of GAP_PACK) expect(listed, id).toContain(id);
   });
 

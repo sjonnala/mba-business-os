@@ -23,7 +23,7 @@ import {
 import { DIFFICULTIES, type Difficulty, type PillarId } from '../schema/knowledgeGraph';
 
 interface CaseGymProps {
-  /** The 64-drill MBA bank (59 original plus 5 Wave M8 drills). */
+  /** The 66-drill MBA bank (59 original, 5 Wave M8 and 2 Wave M9 drills). */
   drills: readonly Drill[];
   /** Starter drills exported by Inflection (gym-gs- ids); optional so older callers keep working. */
   inflectionDrills?: readonly Drill[];

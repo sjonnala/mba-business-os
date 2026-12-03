@@ -180,7 +180,7 @@ describe('Header, onboarding and the Inflection bridge', () => {
   });
 
   it('explains the five areas in the 60-second guide as an accessible modal', () => {
-    expect(GUIDE_STEPS.map((s) => s.title)).toEqual(['Mind map', '104 concepts', '5 labs', 'Case Gym', 'ELT playbook and routine']);
+    expect(GUIDE_STEPS.map((s) => s.title)).toEqual(['Mind map', '106 concepts', '5 labs', 'Case Gym', 'ELT playbook and routine']);
     const words = GUIDE_STEPS.map((s) => s.body).join(' ').split(/\s+/).length;
     expect(words).toBeLessThanOrEqual(220);
     const html = renderToString(createElement(QuickGuide, { onClose: () => {} }));
