@@ -88,15 +88,15 @@ describe('Pinned data stays untouched (M-501 guard)', () => {
 
 describe('Case Gym source filter', () => {
   it('splits All, MBA Drill Bank and Inflection', () => {
-    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'all')).toHaveLength(66);
-    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'bank')).toHaveLength(64);
+    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'all')).toHaveLength(68);
+    expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'bank')).toHaveLength(66);
     expect(drillsForSource(DRILLS, INFLECTION_DRILLS, 'inflection').map((d) => d.id)).toEqual(['gym-gs-reader-01', 'gym-gs-amazon-01']);
   });
 
   it('renders the three source buttons with their counts', () => {
     const html = renderToString(createElement(CaseGym, { drills: DRILLS, inflectionDrills: INFLECTION_DRILLS, progress: {}, onGrade: () => {}, onOpenConcept: () => {}, now: 0 }));
     expect(html).toContain('aria-label="Drill source"');
-    for (const [src, label, n] of [['all', 'All', 66], ['bank', 'MBA Drill Bank', 64], ['inflection', 'Inflection', 2]] as const) {
+    for (const [src, label, n] of [['all', 'All', 68], ['bank', 'MBA Drill Bank', 66], ['inflection', 'Inflection', 2]] as const) {
       expect(html).toMatch(new RegExp(`data-source="${src}"[^>]*>${label}<span class="seg-count">${n}</span>`));
     }
     expect(html).toContain('role="progressbar"');

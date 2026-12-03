@@ -1,0 +1,209 @@
+[
+  {
+    "id": "a500-16-forensic-distress-manipulation-scores",
+    "pillarId": "P1",
+    "courseCode": "ACCTG 500",
+    "title": "Forensic Distress and Manipulation Scores: Altman Z, Piotroski F, Beneish M and Common-Size Industry Signatures",
+    "difficulty": "advanced",
+    "tags": [
+      "forensic accounting",
+      "Altman Z",
+      "Piotroski F",
+      "Beneish M",
+      "common-size",
+      "red flags"
+    ],
+    "hook10k": "Three scores built from public statements, Altman Z for distress, Piotroski F for financial strength and Beneish M for manipulation, let you triage a company's health in ten minutes before you sign a contract, take an offer or back a deal. They are smoke detectors, not verdicts: a bad score tells you which footnote to read next, never what the answer is.",
+    "pareto20_80": {
+      "summary": "Altman's Z combines five balance sheet and income ratios into a bankruptcy-risk score, Piotroski's F adds up nine pass-or-fail tests of profitability, funding and efficiency, and Beneish's M weights eight year-over-year index ratios that tend to jump before earnings manipulation is exposed. Common-size statements, with every line shown as a percent of revenue or of total assets, sit underneath all three: they reveal an industry's normal shape so that the outliers worth questioning stand out.",
+      "keyPoints": [
+        "Altman Z for public manufacturers: above 2.99 is the safe zone, 1.81 to 2.99 is grey and below 1.81 signals distress; Altman's revised Z' and Z'' versions cover private firms and non-manufacturers.",
+        "Piotroski F runs from 0 to 9: 8 or 9 marks a strengthening company and 0 to 2 a weakening one, and it was built to sort cheap, high book-to-market stocks into winners and losers.",
+        "Beneish M above -1.78 flags a likely manipulator in the original 1999 eight-variable model; the largest coefficients sit on receivables growth relative to sales (DSRI), sales growth (SGI) and total accruals to assets (TATA).",
+        "Common-size signatures identify industries: retailers show heavy inventory and thin margins, software shows large deferred revenue and almost no inventory, and utilities show heavy fixed assets and long-term debt.",
+        "Every input is a ratio of same-period items, so multiplying every line item by a constant k, as in a currency translation or reporting in thousands, leaves all three scores unchanged."
+      ],
+      "formulas": [
+        {
+          "name": "Altman Z-score (1968, public manufacturers)",
+          "expression": "Z = 1.2·(Working capital / TA) + 1.4·(Retained earnings / TA) + 3.3·(EBIT / TA) + 0.6·(Market value of equity / Total liabilities) + 1.0·(Sales / TA); safe > 2.99, grey 1.81 to 2.99, distress < 1.81"
+        },
+        {
+          "name": "Piotroski F-score (9 points)",
+          "expression": "F = number of passes on: ROA > 0, CFO > 0, ΔROA > 0, CFO > Net income, Δ(Long-term debt / TA) < 0, ΔCurrent ratio > 0, no new shares issued, ΔGross margin > 0, ΔAsset turnover > 0"
+        },
+        {
+          "name": "Beneish M-score (8 variables)",
+          "expression": "M = −4.84 + 0.920·DSRI + 0.528·GMI + 0.404·AQI + 0.892·SGI + 0.115·DEPI − 0.172·SGAI + 4.679·TATA − 0.327·LVGI; M > −1.78 flags a likely manipulator"
+        },
+        {
+          "name": "Receivables index (DSRI) and total accruals (TATA)",
+          "expression": "DSRI = (Receivables_t / Sales_t) / (Receivables_t−1 / Sales_t−1); TATA = (Income from continuing operations − CFO) / Total assets"
+        },
+        {
+          "name": "Common-size line",
+          "expression": "Common-size % = Line item / Revenue (income statement) or Line item / Total assets (balance sheet)"
+        },
+        {
+          "name": "Scale invariance under a constant k",
+          "expression": "If every line item a, b becomes k·a, k·b then (k·a) / (k·b) = a / b, so Z, F and M are unchanged"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Ratios ask questions; they never give mechanical answers. A Z of 1.5 at an asset-light software company with heavy deferred revenue means something different from a 1.5 at a steel mill, because negative working capital there is customer prepayment rather than distress.",
+      "The models were fitted on older samples, Altman on 1946 to 1965 manufacturers and Beneish on 1982 to 1992 manipulators, so false positives are common for fast-growing firms whose receivables and sales jump for honest reasons.",
+      "Scale invariance cuts both ways: restating every line by the same k changes nothing, but a one-line change such as a reclassification or leases brought onto the balance sheet under ASC 842 can move a score with no change in the economics."
+    ],
+    "lenses": {
+      "history": "Edward Altman published the Z-score in 1968 using 66 manufacturers, half of which had filed for bankruptcy, and Joseph Piotroski published the F-score in 2000 to separate winners from losers among cheap value stocks. Messod Beneish's 1999 M-score became famous because Cornell MBA students reportedly used it to flag Enron in 1998, years before the collapse (widely reported, verify before reuse).",
+      "economics": "Distress is costly well before default: suppliers tighten terms, customers hesitate to sign multi-year deals and the best employees leave, so a falling Z can become self-fulfilling. That is why lenders and procurement teams screen on cheap public scores first and pay for deep diligence only on the flagged names.",
+      "behavioralScience": "Analysts anchor on the latest earnings story and underreact to slow balance sheet decay, which is exactly what F and Z pick up. A single number also invites overconfidence, so treat a score as a prompt for the next question rather than a conclusion.",
+      "marketingNarrative": "Managers under pressure tell their strongest growth story precisely when receivables, inventory and capitalized costs are swelling, so the narrative and the M-score inputs often move in opposite directions. When a press release leads with adjusted metrics and the cash flow statement says the opposite, believe the cash.",
+      "sociology": "Short sellers, forensic research shops and rating agencies form a community that publishes these red flags, and their reports often move faster than auditors or regulators. Inside a company, the people who first see receivables aging or channel inventory build, in sales operations and the controller's team, are rarely the ones asked about the forecast.",
+      "firstPrinciplesContrarian": "Every score here is a weighted sum of ratios, so it is only as good as the accounting it reads and the sample it was fitted on. The contrarian move is to recompute the score after your own adjustments, such as capitalizing leases or reversing aggressive capitalization, and to read a clean score at a company with weak cash conversion as a reason to dig further.",
+      "personalConnection": "Before taking an offer from an enterprise software vendor or signing a multi-year supplier contract for a hyperscaler build-out, a ten-minute Z and F check on the counterparty's last two 10-Ks shows whether its cash and balance sheet can back its promises. For a PranaScan-style startup, the same common-size habit shows investors that burn, deferred revenue and receivables look like healthy peers rather than failed ones.",
+      "antiPattern": "Treating a score as a verdict: walking away from a company on a Beneish flag alone, or trusting a safe Z while operating cash flow falls three years in a row. Use the score to pick the footnotes to read, then decide on the cash flows and the disclosures."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "a500-12-ratios-dupont",
+        "relationship": "builds-on",
+        "question": "Which DuPont ratios feed directly into the Altman Z and Piotroski F inputs?"
+      },
+      {
+        "targetId": "a500-11-earnings-quality",
+        "relationship": "builds-on",
+        "question": "How does the accruals ratio from earnings quality become the TATA term in the Beneish M-score?"
+      },
+      {
+        "targetId": "a500-04-balance-sheet-working-capital",
+        "relationship": "builds-on",
+        "question": "Why does negative working capital signal distress at a manufacturer but strength at a subscription business?"
+      },
+      {
+        "targetId": "a500-09-debt-leases-leverage",
+        "relationship": "builds-on",
+        "question": "How do lease liabilities brought onto the balance sheet change the leverage terms in Z and F?"
+      },
+      {
+        "targetId": "a500-17-earnings-management-incentive-kink",
+        "relationship": "foundation-for",
+        "question": "What incentives drive the receivables and accrual jumps that the M-score detects?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative mid-cap hardware supplier being vetted as a sole-source vendor",
+      "prompt": "Your team wants a three-year sole-source contract with a hardware supplier. Its latest statements show working capital $40M, retained earnings $60M, EBIT $25M, market value of equity $150M, sales $500M, total liabilities $300M and total assets $400M (illustrative). Receivables grew 45% while sales grew 10%. Do you sign?",
+      "cfoAnswer": "Z is about 2.09 (0.12 + 0.21 + 0.21 + 0.30 + 1.25), in the grey zone rather than distress, but too close to 1.81 for a sole-source bet (illustrative). The receivables index is 1.45 / 1.10, about 1.32, so receivables are outrunning sales: either looser credit terms to prop up revenue or customers who are not paying. Sign only with a second source qualified within 12 months, payment terms tied to delivery and a yearly financial health review, and ask for the receivables aging and top-customer concentration before you commit.",
+      "keyTakeaway": "A grey-zone Z plus receivables outrunning sales is a reason to hedge the contract, not to walk away or sign blind."
+    },
+    "sources": [
+      "[Foster: ACCTG 500] Session 21 Financial Statement Analysis materials (ratio analysis and DuPont review slide; cited by title as recorded in Wave M1)",
+      "[Foster: ACCTG 500] Cisco 2020 annual report excerpts (modified for class purposes; course reading cited by title)",
+      "[Elite MBA: NYU Stern] Edward Altman, Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy, Journal of Finance, 1968",
+      "[Elite MBA: Chicago Booth] Joseph Piotroski, Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers, Journal of Accounting Research, 2000",
+      "[Elite MBA: Indiana Kelley] Messod Beneish, The Detection of Earnings Manipulation, Financial Analysts Journal, 1999 (eight-variable model and -1.78 cutoff; verify before reuse)",
+      "[Real 10-K / Case] Enron: 1998 Cornell student analysis using the Beneish model, as widely reported; verify before reuse"
+    ]
+  },
+  {
+    "id": "a500-17-earnings-management-incentive-kink",
+    "pillarId": "P1",
+    "courseCode": "ACCTG 500",
+    "title": "Earnings Management, Accrual Reversals and the Zero-Threshold Kink: GAAP Discretion versus Economic Reality",
+    "difficulty": "advanced",
+    "tags": [
+      "earnings management",
+      "accruals",
+      "real earnings management",
+      "ethics",
+      "incentives",
+      "earnings kink"
+    ],
+    "hook10k": "Most managers will trade real economic value for smooth, target-beating earnings, and GAAP gives them two levers to do it: judgment calls on accruals and real decisions such as cutting R&D or pulling sales forward. Every accrual borrowed today must reverse tomorrow, so the reader's job is to spot the borrowing early and the leader's job is to stop the culture that rewards it.",
+    "pareto20_80": {
+      "summary": "Accrual earnings management changes estimates and timing, such as reserves, allowances, capitalization and revenue cut-off, without changing cash; real earnings management changes actual decisions, such as cutting R&D or advertising, overproducing to spread fixed cost or discounting to pull sales into the quarter. Graham, Harvey and Rajgopal's 2005 survey found that 78% of executives would give up economic value to smooth earnings, and Burgstahler and Dichev's 1997 histograms show too few small losses and too many small profits, the zero-threshold kink.",
+      "keyPoints": [
+        "Earnings = Cash from operations + Accruals, and over a company's whole life accruals sum to zero, so every accrual that flatters this year must reverse in a later year.",
+        "Accrual management is cheap now and expensive later because it reverses; real management is costly now because it gives up real value, yet executives in surveys say they prefer it because auditors cannot second-guess a business decision.",
+        "Graham, Harvey and Rajgopal (2005): 78% would sacrifice value for smooth earnings and a majority would delay a positive-NPV project to hit a target (survey of about 400 executives; verify before reuse).",
+        "Burgstahler and Dichev (1997) found a kink at zero in the distribution of earnings and of earnings changes, read as firms nudging small losses into small profits and small declines into small gains.",
+        "The kink is debated: Dechow, Richardson and Tuna (2003) and Durtschi and Easton (2005) argue that scaling and sample selection explain part of it, and Cohen, Dey and Lys (2008) found accrual management fell and real management rose after Sarbanes-Oxley."
+      ],
+      "formulas": [
+        {
+          "name": "Earnings identity and reversal",
+          "expression": "Net income = CFO + Total accruals; Total accruals = Net income − CFO; Σ accruals over the firm's life = 0"
+        },
+        {
+          "name": "Modified Jones discretionary accruals",
+          "expression": "TA_t / A_t−1 = α·(1 / A_t−1) + β1·((ΔREV − ΔREC) / A_t−1) + β2·(PPE / A_t−1) + ε; discretionary accruals = ε (the residual)"
+        },
+        {
+          "name": "Reserve release reversal",
+          "expression": "Earnings boost in period t = reserve released; earnings hit in a later period = the same amount when actual losses arrive, so the two-period sum ≈ 0"
+        },
+        {
+          "name": "Kink test (Burgstahler and Dichev)",
+          "expression": "Standardized difference = (Actual count in bin − Expected count from neighbouring bins) / standard deviation of the difference; large negative just below zero, large positive just above"
+        }
+      ]
+    },
+    "realityCheck": [
+      "Not every accrual is management: growing businesses build receivables and inventory honestly, so judge discretionary accruals against peers and against the cash flow trend, not in isolation.",
+      "Most earnings management is legal and lives inside GAAP judgment; the ethical line is crossed when an estimate is chosen to hit a number rather than to describe the business, and fraud begins when the numbers stop matching what happened.",
+      "Real earnings management hides better than accrual tricks because a cut R&D budget looks like discipline, so its cost shows up later as lost products and talent rather than as a restatement."
+    ],
+    "lenses": {
+      "history": "Burgstahler and Dichev's 1997 paper made the zero-threshold kink one of accounting research's best-known pictures, and Graham, Harvey and Rajgopal's 2005 CFO survey showed managers openly admitting the behavior. The early 2000s scandals at Enron and WorldCom, followed by the 2002 Sarbanes-Oxley Act, pushed management away from accrual tricks and toward real decisions (public record, verify before reuse).",
+      "economics": "Accrual management only moves earnings between periods, so its net economic value is zero minus the cost of being caught, while real management destroys value by giving up positive-NPV spending. Markets reward consistent beats with higher multiples, which is the rational payoff that makes both forms tempting.",
+      "behavioralScience": "Loss aversion and reference points explain the kink: a one-cent loss feels far worse to investors and managers than a one-cent profit feels good. Small repeated rationalizations, a slightly optimistic reserve this quarter and a pulled-forward deal the next, add up to the slippery slope that behavioral ethics calls ethical fading.",
+      "marketingNarrative": "A streak of beating consensus by exactly one cent is itself a narrative, and analysts read it as management control. When the streak breaks, the market punishes the broken story more than the small miss, which is why leaders should guide conservatively rather than manage to the penny.",
+      "sociology": "Earnings management is a group product: sales teams pull deals in, controllers tune reserves and executives set the targets that make both feel normal. Bonus plans with sharp thresholds create the same kink inside a company that Burgstahler and Dichev found across the market.",
+      "firstPrinciplesContrarian": "Some smoothing can be informative, because managers who smooth out temporary noise may signal sustainable earnings better than the raw numbers do. The contrarian test is whether the smoothing tracks cash over a full cycle; if accruals keep running ahead of cash year after year, it is borrowing, not signaling.",
+      "personalConnection": "In enterprise hardware and software companies, quarter-end pushes to book deals, ship to channel partners and defer spending are the real-management side of this concept, and engineers feel it when a hiring freeze lands in the last month of a quarter. As a future AI PM, spotting a roadmap cut that exists only to hit the quarter lets you argue for the project on economic value rather than on the earnings calendar.",
+      "antiPattern": "Setting bonus or vesting cliffs at exact earnings thresholds and then praising the teams that always land one cent above them. Use ranges and multi-year, cash-based measures, and ask every quarter which accruals and timing choices moved the number."
+    },
+    "threadsToPull": [
+      {
+        "targetId": "a500-11-earnings-quality",
+        "relationship": "builds-on",
+        "question": "Which earnings quality red flags reveal accrual earnings management before it reverses?"
+      },
+      {
+        "targetId": "m504-02-incentives-ethical-breakdowns",
+        "relationship": "builds-on",
+        "question": "How do sharp bonus thresholds turn ordinary managers into earnings managers?"
+      },
+      {
+        "targetId": "m504-03-psychology-ethical-decisions-ai-bias",
+        "relationship": "builds-on",
+        "question": "Which cognitive biases let a manager rationalize a small reserve release as harmless?"
+      },
+      {
+        "targetId": "a500-02-accrual-revenue-recognition",
+        "relationship": "builds-on",
+        "question": "How does revenue recognition timing give management its biggest accrual lever?"
+      },
+      {
+        "targetId": "a500-16-forensic-distress-manipulation-scores",
+        "relationship": "measured-by",
+        "question": "How does the Beneish M-score detect the accrual and receivables jumps that earnings management leaves behind?"
+      }
+    ],
+    "boardroomDrill": {
+      "companyOrScenario": "Illustrative enterprise software company two days before quarter close",
+      "prompt": "You are the CFO. The company will report $0.29 EPS against a $0.30 consensus, with 100M shares and a 25% tax rate (illustrative). The controller says releasing $1.4M of warranty reserve, within the GAAP range, adds the missing cent, and sales says a 15% discount can pull a $6M deal into this quarter. What do you do?",
+      "cfoAnswer": "Do neither to hit the number. The reserve release adds about one cent ($1.4M × 0.75 / 100M shares, illustrative), but it reverses when warranty claims arrive, and choosing an estimate to hit consensus rather than to describe expected claims is the line between judgment and manipulation. The discount gives away $0.9M of real value (15% of $6M) and empties next quarter's pipeline. Report $0.29, explain the drivers plainly and guide next quarter on the deal you kept at full price; a one-cent miss with a clean story costs less than a streak that ends in a restatement.",
+      "keyTakeaway": "Borrowed earnings always reverse, so miss by a cent with a clean story rather than buy the cent with a reserve or a discount."
+    },
+    "sources": [
+      "[Foster: ACCTG 500] Microsoft's Financial Reporting Strategy case (reserve management questions; course reading cited by title)",
+      "[Foster: ACCTG 500] Session 20 Corporate Governance materials (cited by title as recorded in Wave M1)",
+      "[Elite MBA: Duke Fuqua] John Graham, Campbell Harvey and Shiva Rajgopal, The Economic Implications of Corporate Financial Reporting, Journal of Accounting and Economics, 2005 (78% smoothing figure; verify before reuse)",
+      "[Elite MBA: accounting research] David Burgstahler and Ilia Dichev, Earnings Management to Avoid Earnings Decreases and Losses, Journal of Accounting and Economics, 1997",
+      "[Elite MBA: accounting research] Dechow, Richardson and Tuna, Why Are Earnings Kinky?, Review of Accounting Studies, 2003, and Cohen, Dey and Lys, The Accounting Review, 2008 (post-SOX shift; verify before reuse)"
+    ]
+  }
+]

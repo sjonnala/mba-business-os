@@ -129,7 +129,7 @@ export function App() {
       <header className="masthead">
         <div className="brand">
           <h1>MBA Business OS</h1>
-          <p className="eyebrow">104 concepts · 5 pillars · 22 courses · 5 labs</p>
+          <p className="eyebrow">106 concepts · 5 pillars · 22 courses · 5 labs</p>
         </div>
         <div className="masthead-actions">
           <button type="button" className="ghost chrome-btn" onClick={() => setGuideOpen(true)}>

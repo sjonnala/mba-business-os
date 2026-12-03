@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawGym from '../data/case-gym-drills.json';
 import rawGymM8 from '../data/case-gym-drills-m8.json';
+import rawGymM9 from '../data/case-gym-drills-m9.json';
 import { COURSES } from '../data/catalog';
 import { DRILLS } from '../data/caseGym';
 import { CONCEPTS, conceptById } from '../data/graph';
@@ -28,21 +29,22 @@ function memoryStore(): KeyValueStore {
 }
 
 describe('Case Gym drill bank', () => {
-  it('has 64 drills with unique ids (the 59-drill bank plus 5 Wave M8 drills), 10 to 17 per pillar, and a 3-minute timer', () => {
-    expect(DRILLS).toHaveLength(64);
-    expect(new Set(DRILLS.map((d) => d.id)).size).toBe(64);
-    const perPillar = { P1: 10, P2: 12, P3: 17, P4: 12, P5: 13 } as const;
+  it('has 66 drills with unique ids (the 59-drill bank, 5 Wave M8 and 2 Wave M9 drills), 10 to 17 per pillar, and a 3-minute timer', () => {
+    expect(DRILLS).toHaveLength(66);
+    expect(new Set(DRILLS.map((d) => d.id)).size).toBe(66);
+    const perPillar = { P1: 12, P2: 12, P3: 17, P4: 12, P5: 13 } as const;
     for (const [p, n] of Object.entries(perPillar)) expect(DRILLS.filter((d) => d.pillarId === p), p).toHaveLength(n);
-    expect((rawGym as { drillCount: number }).drillCount + (rawGymM8 as { drillCount: number }).drillCount).toBe(DRILLS.length);
+    expect((rawGym as { drillCount: number }).drillCount + (rawGymM8 as { drillCount: number }).drillCount + (rawGymM9 as { drillCount: number }).drillCount).toBe(DRILLS.length);
     expect((rawGymM8 as { minutesPerDrill: number }).minutesPerDrill).toBe(3);
+    expect((rawGymM9 as { minutesPerDrill: number }).minutesPerDrill).toBe(3);
     expect(DRILL_SECONDS).toBe(180);
     expect((rawGym as { minutesPerDrill: number }).minutesPerDrill).toBe(3);
   });
 
-  it('resolves 64 of 64 relatedConceptId links to real Pillar 1-5 concepts on the same pillar', () => {
+  it('resolves 66 of 66 relatedConceptId links to real Pillar 1-5 concepts on the same pillar', () => {
     const resolved = DRILLS.filter((d) => conceptById(d.relatedConceptId) !== undefined);
     expect(resolved.map((d) => d.id)).toEqual(DRILLS.map((d) => d.id));
-    expect(resolved).toHaveLength(64);
+    expect(resolved).toHaveLength(66);
     for (const d of DRILLS) expect(conceptById(d.relatedConceptId)?.pillarId, d.id).toBe(d.pillarId);
   });
 
@@ -58,7 +60,7 @@ describe('Case Gym drill bank', () => {
       expect(d.sourceConceptSlug.length, d.id).toBeGreaterThan(0);
     }
     expect(new Set(DRILLS.map((d) => d.relatedConceptId)).size).toBeGreaterThanOrEqual(57);
-    expect(CONCEPTS.length).toBe(104);
+    expect(CONCEPTS.length).toBe(106);
   });
 
   it('rejects malformed drills with every problem listed', () => {
@@ -113,7 +115,7 @@ describe('SM-2 scheduling', () => {
   });
 
   it('filters by pillar, course and difficulty', () => {
-    expect(filterDrills(DRILLS, ALL_FILTER)).toHaveLength(64);
+    expect(filterDrills(DRILLS, ALL_FILTER)).toHaveLength(66);
     expect(filterDrills(DRILLS, { ...ALL_FILTER, pillar: 'P5' })).toHaveLength(13);
     expect(filterDrills(DRILLS, { ...ALL_FILTER, course: 'MGMT 550' })).toHaveLength(2);
     const advancedP5 = filterDrills(DRILLS, { pillar: 'P5', course: 'all', difficulty: 'advanced' });

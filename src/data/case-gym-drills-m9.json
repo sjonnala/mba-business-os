@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.1.0",
+  "source": "M-701 Wave M9 forensic accounting and ethics gap pack",
+  "title": "Wave M9 Case Gym Drills (2)",
+  "drillCount": 2,
+  "minutesPerDrill": 3,
+  "notes": [
+    "Figures marked (illustrative) are teaching numbers, not disclosures.",
+    "One drill per Wave M9 forensic concept. These are kept in their own file so the 59-drill bank and the Wave M8 drill file stay byte-for-byte unchanged.",
+    "sourceConceptSlug carries an m701- slug for traceability."
+  ],
+  "drills": [
+    {
+      "id": "gym-p1-11",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Cheap at 0.6 times book, but is it strong?",
+      "difficulty": "advanced",
+      "scenario": "A stock trades at 0.6 times book value. This year ROA is positive and up, operating cash flow is positive and above net income, the long-term debt ratio rose, the current ratio fell, the company issued new shares, gross margin improved and asset turnover slipped (illustrative).",
+      "question": "What is its Piotroski F-score, and does the low price make it a buy?",
+      "cfoFounderAnswer": "F is 5 of 9. All four profitability tests pass (positive ROA, positive CFO, rising ROA, CFO above net income) and gross margin improved, but all three funding tests fail and asset turnover fell. The business earns money yet is financing itself with more debt and new shares, which is not the 8-or-9 profile of Piotroski's winners, so the low price may be deserved. Find out why it needed fresh capital before you buy.",
+      "antiPatternTrap": "Buying because the price-to-book ratio is low and profits are up, without checking whether the balance sheet is weakening underneath.",
+      "relatedConceptId": "a500-16-forensic-distress-manipulation-scores",
+      "sourceConceptSlug": "m701-acctg500-forensic-distress-manipulation-scores"
+    },
+    {
+      "id": "gym-p1-12",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "The allowance cut that beats the target",
+      "difficulty": "advanced",
+      "scenario": "The controller proposes lowering the allowance for doubtful accounts from 4% to 3% of a $200M receivables balance, which would beat this year's profit target. The aging report shows more receivables past 90 days than a year ago (illustrative).",
+      "question": "What does the change do to earnings now and later, and do you approve it?",
+      "cfoFounderAnswer": "It adds $2M of pre-tax profit now (1% of $200M, illustrative), but the aging is getting worse, so the estimate is moving against the evidence. When the write-offs arrive, the $2M comes back as extra bad-debt expense, together with a credibility cost. Keep 4% or raise it, and if the target is missed, show the board the aging trend that explains the miss.",
+      "antiPatternTrap": "Treating any estimate inside the GAAP range as fine. The test is whether the estimate follows the evidence, not whether it can be defended.",
+      "relatedConceptId": "a500-17-earnings-management-incentive-kink",
+      "sourceConceptSlug": "m701-acctg500-earnings-management-incentive-kink"
+    }
+  ]
+}

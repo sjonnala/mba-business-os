@@ -1,6 +1,6 @@
 # Case Gym concept mapping (Wave M5)
 
-The M-402 drill bank proposed concept slugs before the portal ids were checked. Wave M5 maps every one of the 50 drills to a real concept id. Wave M7 (M-209) adds 9 drills written against the new gap-pack concepts, with `m209-` slugs, and Wave M8 (M-601) adds 5 more with `m601-` slugs in `src/data/case-gym-drills-m8.json`. `src/test/caseGym.test.ts` asserts that all 64 resolve.
+The M-402 drill bank proposed concept slugs before the portal ids were checked. Wave M5 maps every one of the 50 drills to a real concept id. Wave M7 (M-209) adds 9 drills written against the new gap-pack concepts, with `m209-` slugs, Wave M8 (M-601) adds 5 more with `m601-` slugs in `src/data/case-gym-drills-m8.json`, and Wave M9 (M-701) adds 2 with `m701-` slugs in `src/data/case-gym-drills-m9.json`. `src/test/caseGym.test.ts` asserts that all 66 resolve.
 
 One link crosses courses: `gym-p5-05` is a MGMT 500 drill on succession, and it links to the MGMT 550 succession concept because Pillar 5 covers succession there.
 
@@ -80,3 +80,10 @@ One link crosses courses: `gym-p5-05` is a MGMT 500 drill on succession, and it 
 | gym-p4-11 | `m601-entre510-platform-cold-start-developer-ecosystems` | `e510-05-platform-cold-start-developer-ecosystems` |
 | gym-p4-12 | `m601-mktg554-product-portfolio-kill-criteria` | `mk554-06-product-portfolio-kill-criteria` |
 | gym-p5-13 | `m601-mgmt510-managing-up-executive-sponsorship` | `m510-03-managing-up-executive-sponsorship` |
+
+## Wave M9 additions (M-701)
+
+| Drill | Slug | Portal concept id |
+| --- | --- | --- |
+| gym-p1-11 | `m701-acctg500-forensic-distress-manipulation-scores` | `a500-16-forensic-distress-manipulation-scores` |
+| gym-p1-12 | `m701-acctg500-earnings-management-incentive-kink` | `a500-17-earnings-management-incentive-kink` |
