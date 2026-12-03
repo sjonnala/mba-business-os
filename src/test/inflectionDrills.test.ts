@@ -62,8 +62,8 @@ describe('Handoff Request 1: Inflection starter drills', () => {
 
 describe('Pinned data stays untouched (M-501 guard)', () => {
   it('keeps the 59-drill bank byte-identical to main at e34abd5', () => {
-    // Wave M8 adds its 5 drills in case-gym-drills-m8.json, so the original bank file never changes.
-    expect(DRILLS.filter((d) => !d.sourceConceptSlug.startsWith('m601-'))).toHaveLength(59);
+    // Waves M8 and M9 add their drills in case-gym-drills-m8.json and case-gym-drills-m9.json, so the original bank file never changes.
+    expect(DRILLS.filter((d) => !/^m[67]01-/.test(d.sourceConceptSlug))).toHaveLength(59);
     expect(sha256('case-gym-drills.json')).toBe('4481cc3775a9a31323be9542381ffd916f6cb54a9c89ae6500f5d90b0274063c');
   });
 
